@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.9">
-<!-- Dal sapore al quadro, versione 1.9 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="1.10">
+<!-- Dal sapore al quadro, versione 1.10 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
@@ -110,7 +110,7 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
 <script>
 {
 /* ACCESSO: impronte SHA-256 dei codici evento validi. "scade" = ultimo giorno valido (AAAA-MM-GG) oppure null. */
-const ACCESSI=[{h:"917fb53ea8c37f6d6cbc26ef63e7982760ee370c8d1bc8faced9d56178d4fb15",evento:"evento-1",scade:null}];
+const ACCESSI=[{h:"917fb53ea8c37f6d6cbc26ef63e7982760ee370c8d1bc8faced9d56178d4fb15",evento:"evento-1",scade:"2026-12-20"}];
 /* LOG: indirizzo della web app Google Apps Script. Vuoto = nessun log. */
 const LOG_URL="https://script.google.com/macros/s/AKfycbwavmbpQgnc0UfMR-or7pj6TBtDu6ZX9bzXy7Lb-4pDiV1kMng7V2Omn8lpONUT35ph/exec";
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
