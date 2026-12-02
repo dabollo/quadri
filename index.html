@@ -2,77 +2,90 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.10">
-<!-- Dal sapore al quadro, versione 1.10 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="2.0">
+<!-- Dal sapore al quadro, versione 2.0 per il web (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sobrio, da atelier; il quadro parla, il resto spiega.
-   IDEA: un taccuino di degustazione accanto a una tela.
-   PICTURE: la tela generata, grande, a destra dell'input.
-   COLOUR and TYPE: bianco carta, inchiostro, accento vino; DM Serif Display + Inter.
-   LAYOUT: input e tela nel primo schermo, lettura sotto, codice e tabella in fondo. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1d1a17,#efe9e4);--mute:light-dark(#6b625b,#a99f97);--line:light-dark(#e6e0da,#2e2729);--acc:light-dark(#7b1238,#e07a98);--panel:light-dark(#f7f4f1,#1c1719)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Proposta A ispirata al manifesto "Emozioni d'Arte" */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
-.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
-.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);margin-top:28px;align-items:start}
-textarea{width:100%;min-height:170px;font:16px/1.5 Inter,sans-serif;padding:14px;border:2px solid var(--acc);border-radius:10px;background:var(--panel);color:var(--ink);resize:vertical}
-textarea:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.lab{font-size:14px;color:var(--mute);margin:16px 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:14px Inter,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
-.chip:hover{border-color:var(--acc)}
-.mode{display:flex;flex-wrap:wrap;gap:14px;font-size:15px}
-.mode label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-.mode input{width:18px;height:18px;accent-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+h1,h2{font-weight:400;margin:0;text-wrap:balance}
+.gold{background:linear-gradient(180deg,#fff0c2 0%,#f0c463 38%,#c98a2c 70%,#f3d58a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden}
+.hero .wrap>*:not(.deco){position:relative;z-index:1}
+.eyebrow{font-family:Cinzel,Georgia,serif;letter-spacing:.18em;font-size:clamp(12px,1.3vw,14px);margin:0 0 10px}
+.lead{max-width:52ch;margin:16px 0 0;font-size:clamp(16px,1.6vw,18px)}
+.deco{position:absolute;pointer-events:none}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,3.5vw,48px);align-items:start}
+.lab{font-size:15px;margin:0 0 10px;font-weight:700}
+textarea{width:100%;min-height:190px;font:17px/1.55 Inter,sans-serif;padding:16px;border:2px solid var(--acc);border-radius:14px;resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
-.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
-.btn:disabled{opacity:.5;cursor:default}
-.status{font-size:14px;color:var(--mute);min-height:22px;margin-top:10px}
-.note{font-size:13px;color:var(--mute)}
-.canvasbox{background:var(--panel);border-radius:12px;padding:12px}
-canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:6px;background:#eee}
-.reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
-.sub{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.25;margin:0 0 10px}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;margin:7px 0}
-.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:6px}
-.row b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
-.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.kw span{font-size:14px;padding:4px 10px;border-radius:14px;background:var(--panel)}
+.btn{font:600 16px Inter,sans-serif;min-height:50px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn.sec{border:2px solid var(--acc)!important}
+.status{font-size:14px;min-height:22px;margin-top:12px}
+.note{font-size:13px}
+#spec{margin:14px 0 0;padding-top:14px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#efeae4}
+.canvasbox{position:relative}
+.cbox{margin-top:14px;padding:16px 18px;border:2px solid var(--acc);border-radius:14px}.cbox p{margin:0}
+#done{margin:12px 0 0;font-weight:700;text-decoration:underline}
+.back .intro{margin:0 0 26px;max-width:40ch}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
-th{font-weight:600;font-size:14px;color:var(--mute)}
-.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:3px;vertical-align:-2px}
-.tag{font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap}
-.t-ev{background:light-dark(#e3f0e8,#1f3328)}.t-au{background:light-dark(#f3e6ea,#3a2129)}
-.tables{display:grid;gap:40px}
-body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{display:block}
-.foot{border-top:1px solid var(--line)}
-.cbox{margin-top:14px;padding:14px 16px;border:2px solid var(--acc);border-radius:10px;background:var(--panel)}.cbox p{margin:0}
+th,td{text-align:left;vertical-align:top;padding:11px 12px 11px 0}
+th{font-weight:600;font-size:13px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:3px;vertical-align:-2px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:500}
+.tables{display:grid;gap:44px}.legend p{max-width:75ch}
+.foot .note{max-width:80ch;margin:0}
+body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{display:block;min-height:100vh}
 [hidden]{display:none!important}
-@media(max-width:860px){.main,.reading{grid-template-columns:minmax(0,1fr)}.canvasbox{order:-1}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.canvasbox{order:-1}}
+@media(max-width:600px){.acts .btn{flex:1 1 100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;opacity:.7}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+:root{color-scheme:dark;--bg:#0b1322;--ink:#efe6d4;--acc:#d9a441;--ring:rgba(217,164,65,.55)}
+body{background:repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 2px,transparent 2px 7px),repeating-linear-gradient(64deg,rgba(120,150,210,.03) 0 1px,transparent 1px 11px),radial-gradient(120% 90% at 20% 0%,#16223a 0%,#0c1424 55%,#080e1a 100%);background-attachment:fixed}
+.hero h1{font-family:"Great Vibes",cursive;font-size:clamp(56px,11vw,112px);line-height:1}
+.hero .eyebrow{color:#e9c477}.hero .lead{color:#d8cdbb}
+.rule{width:90px;height:1px;border:0;background:linear-gradient(90deg,#d9a441,transparent);margin:18px 0 0}
+.desk{background:rgba(14,24,42,.78);border:1px solid rgba(217,164,65,.35);border-radius:18px;padding:clamp(18px,2.6vw,30px);backdrop-filter:blur(2px)}
+.lab{font-family:Cinzel,serif;font-weight:600;letter-spacing:.04em;color:#f0d08a}
+textarea{background:#0f1a2e;color:#f3ead9}textarea::placeholder{color:#8c8a8a}
+.btn{background:linear-gradient(180deg,#f4d27e,#d9a441 55%,#b47a25);color:#1a1205;box-shadow:0 8px 22px -10px rgba(217,164,65,.8)}
+.btn.sec{background:transparent;color:#f0d08a;box-shadow:none}
+.status,.note{color:#b8ad9c}#spec{border-top:1px dashed rgba(217,164,65,.3)}
+.canvasbox{padding:clamp(12px,1.8vw,20px);background:linear-gradient(135deg,#f6dc93,#b47a25 30%,#f3d58a 55%,#9a6420 80%,#e8c06a);border-radius:4px;box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 40px -10px rgba(217,164,65,.35)}
+.canvasbox::after{content:"";position:absolute;inset:clamp(12px,1.8vw,20px);box-shadow:inset 0 0 0 3px #f8edd3;pointer-events:none}
+.cbox{background:#13203a}#done{color:#f0d08a}
+.back h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(20px,2.4vw,26px);letter-spacing:.06em;margin-bottom:12px}
+.back .intro{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,2.6vw,30px);color:#f0d08a}
+th,td{border-bottom:1px solid rgba(217,164,65,.2)}th{color:#e9c477}
+.t-ev{background:rgba(120,190,140,.18);color:#bfe6c9}.t-au{background:rgba(217,164,65,.18);color:#f0d08a}
+.foot{border-top:1px solid rgba(217,164,65,.25)}.foot .note{color:#a99f90}
+.stars{opacity:.9}.flA{right:-2%;top:-8%;width:min(520px,60vw)}
+@media(max-width:860px){.flA{right:-30%;top:-4%;width:85vw;opacity:.55}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body class="locked">
-<section class="band" id="gate"><div class="wrap"><h1>Dal sapore al quadro</h1><p class="lead">Questa pagina si apre inquadrando il QR code dell'evento.</p></div></section>
-<section class="band"><div class="wrap">
-  <h1>Dal sapore al quadro</h1>
+<section class="band hero" id="gate"><div class="wrap"><svg class="deco stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="inset:0;width:100%;height:100%"><g fill="#f3c86a"><circle cx="22" cy="40" r="1.3" opacity="0.9"/><circle cx="60" cy="18" r="0.8" opacity="0.7"/><circle cx="110" cy="70" r="1" opacity="0.6"/><circle cx="35" cy="150" r="0.9" opacity="0.8"/><circle cx="380" cy="250" r="1.2" opacity="0.9"/><circle cx="150" cy="22" r="0.7" opacity="0.6"/><circle cx="300" cy="280" r="0.8" opacity="0.7"/><circle cx="12" cy="240" r="1" opacity="0.7"/><circle cx="250" cy="15" r="0.6" opacity="0.5"/><circle cx="355" cy="160" r="0.9" opacity="0.8"/></g></svg><svg class="deco flA" viewBox="300 -40 460 480" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" style=""><defs><radialGradient id="a1r" cx=".72" cy=".2" r=".8"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="a1m" maskUnits="userSpaceOnUse" x="300" y="-40" width="460" height="480"><rect x="300" y="-40" width="460" height="480" fill="url(#a1r)"/></mask><filter id="a1f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs><g mask="url(#a1m)"><g filter="url(#a1f)" fill="none" stroke-linecap="round"><path d="M640,431 C500,371 430,231 499,141 S649,20 719,-10" stroke="#6e0c12" stroke-width="17.5" opacity="0.73"/><path d="M640,430 C500,370 430,230 500,140 S650,20 720,-10" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 9 11 19 12 29 5 7 10 13 5 6 11 29 3"/><path d="M629,429 C487,369 415,229 484,139 S630,19 698,-10" stroke="#6e0c12" stroke-width="19.2" opacity="0.84"/><path d="M615,416 C471,358 397,219 463,130 S605,13 672,-15" stroke="#a3181a" stroke-width="18.1" opacity="0.82"/><path d="M617,418 C474,360 401,221 467,132 S611,14 677,-15" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="14 10 22 6 20 6 24 7 19 3 25 4 18 7 17 11"/><path d="M609,416 C464,357 389,219 455,130 S595,13 660,-16" stroke="#6e0c12" stroke-width="12.9" opacity="0.57"/><path d="M598,413 C452,355 376,216 439,128 S577,11 640,-17" stroke="#c9301d" stroke-width="13.7" opacity="0.89"/><path d="M597,410 C451,352 374,214 438,126 S575,10 638,-18" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="25 3 10 6 5 10 16 9 17 4 22 6 28 7 14 4"/><path d="M584,415 C436,357 358,218 419,130 S552,13 614,-16" stroke="#a3181a" stroke-width="17.2" opacity="0.55"/><path d="M574,406 C424,348 344,211 404,123 S534,8 594,-20" stroke="#c9301d" stroke-width="10.0" opacity="0.73"/><path d="M573,408 C423,350 343,212 403,125 S533,9 593,-19" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="27 5 17 9 7 9 17 6 4 7 29 12 13 3 10 5"/><path d="M564,397 C413,340 331,204 390,117 S517,4 576,-23" stroke="#f08a2a" stroke-width="9.8" opacity="0.64"/><path d="M554,396 C401,339 318,203 376,116 S500,3 557,-24" stroke="#e0552a" stroke-width="7.7" opacity="0.58"/><path d="M553,394 C400,338 317,201 374,115 S498,2 555,-24" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 4 12 15 8 23 10 8 12 19 12 8 9 9 5"/><path d="M542,397 C387,340 302,203 358,117 S478,3 534,-23" stroke="#e0552a" stroke-width="13.1" opacity="0.74"/><path d="M531,389 C375,333 289,197 343,111 S460,-1 514,-27" stroke="#f08a2a" stroke-width="6.9" opacity="0.57"/><path d="M529,389 C373,333 286,197 339,111 S456,-1 510,-27" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="7 3 20 7 11 9 12 9 30 12 19 7 20 5 27 4"/><path d="M520,387 C362,332 274,196 326,110 S440,-1 492,-27" stroke="#e0552a" stroke-width="7.7" opacity="0.87"/><path d="M510,377 C350,322 261,187 311,103 S422,-7 473,-31" stroke="#f6b245" stroke-width="7.5" opacity="0.57"/><path d="M513,377 C353,322 264,187 315,103 S427,-7 478,-31" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="13 8 20 12 8 4 15 5 18 8 25 11 22 5 22 3"/><path d="M496,376 C334,321 243,187 291,102 S398,-7 446,-32" stroke="#f08a2a" stroke-width="9.8" opacity="0.58"/><path d="M483,372 C319,318 225,183 272,99 S374,-9 421,-33" stroke="#f6b245" stroke-width="5.2" opacity="0.71"/><path d="M480,373 C316,318 222,184 267,100 S369,-9 415,-33" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="15 3 27 5 29 8 15 4 25 10 6 9 29 3 19 12"/><path d="M474,364 C309,311 214,177 259,94 S360,-13 405,-36" stroke="#f6b245" stroke-width="4.8" opacity="0.59"/></g></g></svg><p class="eyebrow">Emozioni d'Arte · 17–20 dicembre 2026</p><h1 class="gold">Dal sapore al quadro</h1><hr class="rule"><p class="lead">Questa pagina si apre inquadrando il QR code dell'evento.</p></div></section>
+<section class="band hero"><div class="wrap">
+  <svg class="deco stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="inset:0;width:100%;height:100%"><g fill="#f3c86a"><circle cx="22" cy="40" r="1.3" opacity="0.9"/><circle cx="60" cy="18" r="0.8" opacity="0.7"/><circle cx="110" cy="70" r="1" opacity="0.6"/><circle cx="35" cy="150" r="0.9" opacity="0.8"/><circle cx="380" cy="250" r="1.2" opacity="0.9"/><circle cx="150" cy="22" r="0.7" opacity="0.6"/><circle cx="300" cy="280" r="0.8" opacity="0.7"/><circle cx="12" cy="240" r="1" opacity="0.7"/><circle cx="250" cy="15" r="0.6" opacity="0.5"/><circle cx="355" cy="160" r="0.9" opacity="0.8"/></g></svg><svg class="deco flA" viewBox="300 -40 460 480" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" style=""><defs><radialGradient id="a2r" cx=".72" cy=".2" r=".8"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="a2m" maskUnits="userSpaceOnUse" x="300" y="-40" width="460" height="480"><rect x="300" y="-40" width="460" height="480" fill="url(#a2r)"/></mask><filter id="a2f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs><g mask="url(#a2m)"><g filter="url(#a2f)" fill="none" stroke-linecap="round"><path d="M640,431 C500,371 430,231 499,141 S649,20 719,-10" stroke="#6e0c12" stroke-width="17.5" opacity="0.73"/><path d="M640,430 C500,370 430,230 500,140 S650,20 720,-10" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 9 11 19 12 29 5 7 10 13 5 6 11 29 3"/><path d="M629,429 C487,369 415,229 484,139 S630,19 698,-10" stroke="#6e0c12" stroke-width="19.2" opacity="0.84"/><path d="M615,416 C471,358 397,219 463,130 S605,13 672,-15" stroke="#a3181a" stroke-width="18.1" opacity="0.82"/><path d="M617,418 C474,360 401,221 467,132 S611,14 677,-15" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="14 10 22 6 20 6 24 7 19 3 25 4 18 7 17 11"/><path d="M609,416 C464,357 389,219 455,130 S595,13 660,-16" stroke="#6e0c12" stroke-width="12.9" opacity="0.57"/><path d="M598,413 C452,355 376,216 439,128 S577,11 640,-17" stroke="#c9301d" stroke-width="13.7" opacity="0.89"/><path d="M597,410 C451,352 374,214 438,126 S575,10 638,-18" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="25 3 10 6 5 10 16 9 17 4 22 6 28 7 14 4"/><path d="M584,415 C436,357 358,218 419,130 S552,13 614,-16" stroke="#a3181a" stroke-width="17.2" opacity="0.55"/><path d="M574,406 C424,348 344,211 404,123 S534,8 594,-20" stroke="#c9301d" stroke-width="10.0" opacity="0.73"/><path d="M573,408 C423,350 343,212 403,125 S533,9 593,-19" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="27 5 17 9 7 9 17 6 4 7 29 12 13 3 10 5"/><path d="M564,397 C413,340 331,204 390,117 S517,4 576,-23" stroke="#f08a2a" stroke-width="9.8" opacity="0.64"/><path d="M554,396 C401,339 318,203 376,116 S500,3 557,-24" stroke="#e0552a" stroke-width="7.7" opacity="0.58"/><path d="M553,394 C400,338 317,201 374,115 S498,2 555,-24" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 4 12 15 8 23 10 8 12 19 12 8 9 9 5"/><path d="M542,397 C387,340 302,203 358,117 S478,3 534,-23" stroke="#e0552a" stroke-width="13.1" opacity="0.74"/><path d="M531,389 C375,333 289,197 343,111 S460,-1 514,-27" stroke="#f08a2a" stroke-width="6.9" opacity="0.57"/><path d="M529,389 C373,333 286,197 339,111 S456,-1 510,-27" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="7 3 20 7 11 9 12 9 30 12 19 7 20 5 27 4"/><path d="M520,387 C362,332 274,196 326,110 S440,-1 492,-27" stroke="#e0552a" stroke-width="7.7" opacity="0.87"/><path d="M510,377 C350,322 261,187 311,103 S422,-7 473,-31" stroke="#f6b245" stroke-width="7.5" opacity="0.57"/><path d="M513,377 C353,322 264,187 315,103 S427,-7 478,-31" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="13 8 20 12 8 4 15 5 18 8 25 11 22 5 22 3"/><path d="M496,376 C334,321 243,187 291,102 S398,-7 446,-32" stroke="#f08a2a" stroke-width="9.8" opacity="0.58"/><path d="M483,372 C319,318 225,183 272,99 S374,-9 421,-33" stroke="#f6b245" stroke-width="5.2" opacity="0.71"/><path d="M480,373 C316,318 222,184 267,100 S369,-9 415,-33" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="15 3 27 5 29 8 15 4 25 10 6 9 29 3 19 12"/><path d="M474,364 C309,311 214,177 259,94 S360,-13 405,-36" stroke="#f6b245" stroke-width="4.8" opacity="0.59"/></g></g></svg>
+  <p class="eyebrow">Emozioni d'Arte · 17–20 dicembre 2026</p><h1 class="gold">Dal sapore al quadro</h1>
+  <hr class="rule">
   <p class="lead">Scrivi liberamente nel secondo riquadro cosa hai provato durante la degustazione; il testo che scriverai verrà letto e tradotto in una tela astratta che rappresenterà le tue emozioni.</p>
+</div></section>
+<section class="band studio"><div class="wrap">
   <div class="main">
-    <div>
+    <div class="desk">
       <div class="lab" id="lab-t" style="font-weight:700">Descrivi qui le sensazioni provate:</div>
       <textarea id="txt" aria-labelledby="lab-t" placeholder="Scrivi liberamente: sapori, ricordi, sensazioni, emozioni…"></textarea>
       <div class="acts">
@@ -89,7 +102,8 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
   </div>
 </div></section>
 
-<section class="band" style="border-top:1px solid var(--line)"><div class="wrap tables">
+<section class="band back"><div class="wrap tables">
+  <p class="intro">Come le tue parole diventano colore e forma.</p>
   <div>
     <h2>Codice di lettura e resa dei gruppi</h2>
     <p class="note">Gruppi ricavati dalle dimensioni e dalle ricerche sulle “scale di Ginevra sugli odori (GEOS e derivate)”, con l'aggiunta dell'emozione mossa dalla nostalgia.</p>
@@ -99,7 +113,7 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
     <h2>Gusti, consistenze, intensità</h2>
     <table class="stack"><thead><tr><th>Elemento</th><th>Colore</th><th>Forma o gesto</th><th>Base</th></tr></thead><tbody id="tt"></tbody></table>
   </div>
-  <div>
+  <div class="legend">
     <h2>Leggenda</h2>
     <p><span class="tag t-ev">base sperimentale</span> La corrispondenza poggia su ricerche pubblicate più volte nel corso degli ultimi anni e dell'ultimo decennio. Riguarda i cinque gusti di base: negli esperimenti sulle corrispondenze tra sensi (Spence e colleghi, Università di Oxford) la maggior parte delle persone associa in modo abbastanza costante il dolce al rosa e al rosso e alle forme tonde, il salato al bianco e al blu, l'acido al giallo e al verde e alle forme spigolose, l'amaro ai verdi scuri, ai neri e ai marroni e alle forme spigolose, l'umami al rosso-arancio. È ovviamente solo una tendenza statistica, non una legge valida per tutti.</p>
     <p><span class="tag t-au">scelta d'autore</span> La corrispondenza è fondata sulla resa dei sei gruppi emotivi, con l'aggiunta delle consistenze e dell'intensità. Non esiste un consenso scientifico su che colore o che forma abbia un'emozione: queste scelte sono interpretazioni artistiche dettate dall'esperienza nell'analisi di centinaia di quadri.</p>
