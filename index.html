@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.8">
-<!-- Dal sapore al quadro, versione 1.8 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="1.9">
+<!-- Dal sapore al quadro, versione 1.9 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
@@ -81,6 +81,7 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
         <button class="btn sec" id="dl" disabled hidden style="border:2px solid var(--acc)">Scarica qui questo quadro</button>
       </div>
       <div class="cbox" id="cbox" hidden><p>Confermi? Dopo la conferma il quadro resta fissato e non potrai più modificarlo.</p><div class="acts" style="margin-top:8px"><button class="btn" id="si">Sì, è il mio quadro</button><button class="btn sec" id="no">Annulla</button></div></div>
+      <p id="done" hidden style="margin:12px 0 0;font-weight:700;text-decoration:underline">Hai già realizzato il tuo quadro. Puoi scaricarlo quando vuoi.</p>
       <div class="status" id="st" role="status"></div>
       <p class="note" id="spec">File PNG, 2400 × 3000 pixel, proporzione 4:5. Stampa consigliata: 40 × 50 cm (circa 150 dpi). Massima nitidezza fino a 20 × 25 cm (300 dpi). Limite massimo 61 × 76 cm (100 dpi), solo per una visione a distanza: oltre, la stampa perde definizione.</p>
     </div>
@@ -314,7 +315,7 @@ async function run(){
  $("st").textContent="Se il quadro rappresenta in maniera astratta le emozioni che hai descritto, premi «Questo è il mio quadro». Altrimenti puoi correggere il testo e dipingere di nuovo.";
 }
 function blocca(){$("txt").readOnly=true;$("go").hidden=true;$("ok").hidden=true;$("cbox").hidden=true;$("dl").hidden=false;$("dl").disabled=false;
- $("st").textContent="Hai già realizzato il tuo quadro. Puoi scaricarlo quando vuoi.";}
+ $("done").hidden=false;$("st").textContent="";}
 $("ok").addEventListener("click",()=>{if(!last)return;$("cbox").hidden=false;$("si").focus();});
 $("no").addEventListener("click",()=>{$("cbox").hidden=true;});
 $("si").addEventListener("click",()=>{if(!last||!EV)return;store.set("dsq:q:"+EV,JSON.stringify({testo:last.text,data:new Date().toISOString()}));logga("conferma");blocca();});
