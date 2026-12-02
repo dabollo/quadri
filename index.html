@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.3">
-<!-- Dal sapore al quadro, versione 1.3 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="1.4">
+<!-- Dal sapore al quadro, versione 1.4 per il web (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
@@ -59,6 +59,8 @@ th{font-weight:600;font-size:14px;color:var(--mute)}
 .tables{display:grid;gap:40px}
 body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{display:block}
 .foot{border-top:1px solid var(--line)}
+.cbox{margin-top:14px;padding:14px 16px;border:2px solid var(--acc);border-radius:10px;background:var(--panel)}.cbox p{margin:0}
+[hidden]{display:none!important}
 @media(max-width:860px){.main,.reading{grid-template-columns:minmax(0,1fr)}.canvasbox{order:-1}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -75,8 +77,10 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
       <textarea id="txt" aria-labelledby="lab-t" placeholder="Scrivi liberamente: sapori, ricordi, sensazioni, emozioni…"></textarea>
       <div class="acts">
         <button class="btn" id="go">Leggi e dipingi</button>
-        <button class="btn sec" id="dl" disabled>Scarica l'immagine</button>
+        <button class="btn sec" id="ok" disabled>Questo è il mio quadro</button>
+        <button class="btn sec" id="dl" disabled hidden>Scarica l'immagine</button>
       </div>
+      <div class="cbox" id="cbox" hidden><p>Confermi? Dopo la conferma il quadro resta fissato e non potrai più modificarlo.</p><div class="acts" style="margin-top:8px"><button class="btn" id="si">Sì, è il mio quadro</button><button class="btn sec" id="no">Annulla</button></div></div>
       <div class="status" id="st" role="status"></div>
       <p class="note" id="spec">File PNG, 2400 × 3000 pixel, proporzione 4:5. Stampa consigliata: 40 × 50 cm (circa 150 dpi). Massima nitidezza fino a 20 × 25 cm (300 dpi). Limite massimo 61 × 76 cm (100 dpi), solo per una visione a distanza: oltre, la stampa perde definizione.</p>
     </div>
@@ -100,7 +104,7 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
     <p><span class="tag t-au">scelta d'autore</span> La corrispondenza è fondata sulla resa dei sei gruppi emotivi, con l'aggiunta delle consistenze e dell'intensità. Non esiste un consenso scientifico su che colore o che forma abbia un'emozione: queste scelte sono interpretazioni artistiche dettate dall'esperienza nell'analisi di centinaia di quadri.</p>
   </div>
 </div></section>
-<footer class="band foot"><div class="wrap"><p class="note">Questa pagina registra in forma anonima l'apertura, l'uso dei pulsanti e il tipo di dispositivo, solo per contare le visite. Il testo che scrivi resta sul tuo dispositivo: non viene inviato né conservato.</p></div></footer>
+<footer class="band foot"><div class="wrap"><p class="note">Questa pagina registra in forma anonima l'apertura, l'uso dei pulsanti e il tipo di dispositivo, solo per contare le visite. Il testo che scrivi non viene inviato: resta sul tuo dispositivo, dove la pagina conserva anche il quadro confermato per mostrartelo di nuovo.</p></div></footer>
 
 <script>
 {
@@ -108,7 +112,8 @@ body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{d
 const ACCESSI=[{h:"917fb53ea8c37f6d6cbc26ef63e7982760ee370c8d1bc8faced9d56178d4fb15",evento:"evento-1",scade:null}];
 /* LOG: indirizzo della web app Google Apps Script. Vuoto = nessun log. */
 const LOG_URL="";
-const sess=Math.random().toString(36).slice(2,10);
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+let sess=store.get("dsq:id");if(!sess){sess=Math.random().toString(36).slice(2,10);store.set("dsq:id",sess);}
 let EV=null;
 const disp=()=>{const u=navigator.userAgent;if(/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"tablet";if(/Mobi|Android|iPhone|iPod/i.test(u))return"telefono";return"computer";};
 function logga(az){if(!LOG_URL||!EV)return;const b=JSON.stringify({evento:EV,azione:az,dispositivo:disp(),sessione:sess});
@@ -305,8 +310,15 @@ async function run(){
  $("go").disabled=true;let rd;
  rd=readLocal(text);$("st").textContent="";
  last={text,rd};paint(rd,seedOf(text));logga("dipingi");
- $("go").disabled=false;$("dl").disabled=false;
+ $("go").disabled=false;$("ok").disabled=false;$("cbox").hidden=true;
+ $("st").textContent="Se il quadro ti rappresenta, premi «Questo è il mio quadro». Altrimenti puoi correggere il testo e dipingere di nuovo.";
 }
+function blocca(){$("txt").readOnly=true;$("go").hidden=true;$("ok").hidden=true;$("cbox").hidden=true;$("dl").hidden=false;$("dl").disabled=false;
+ $("st").textContent="Hai già realizzato il tuo quadro. Puoi scaricarlo quando vuoi.";}
+$("ok").addEventListener("click",()=>{if(!last)return;$("cbox").hidden=false;$("si").focus();});
+$("no").addEventListener("click",()=>{$("cbox").hidden=true;});
+$("si").addEventListener("click",()=>{if(!last||!EV)return;store.set("dsq:q:"+EV,JSON.stringify({testo:last.text,data:new Date().toISOString()}));logga("conferma");blocca();});
+$("txt").addEventListener("input",()=>{if(!$("txt").readOnly){$("ok").disabled=true;$("cbox").hidden=true;}});
 $("go").addEventListener("click",run);
 let downloads=null;
 $("dl").addEventListener("click",()=>{if(!last)return;const name="dal-sapore-al-quadro-"+seedOf(last.text).toString(36)+".png";
@@ -320,7 +332,9 @@ $("dl").addEventListener("click",()=>{if(!last)return;const name="dal-sapore-al-
 ctx.setTransform(SC,0,0,SC,0,0);ctx.fillStyle="#efeae4";ctx.fillRect(0,0,W,H);
 (async()=>{let ok=null;try{const c=(new URLSearchParams(location.search).get("e")||"").trim().toLowerCase();
  if(c&&window.crypto&&crypto.subtle){const hh=await sha(c);ok=ACCESSI.find(a=>a.h===hh&&(!a.scade||new Date()<=new Date(a.scade+"T23:59:59")));}}catch(e){}
- if(ok){EV=ok.evento;document.body.classList.remove("locked");logga("apertura");}else document.body.classList.add("denied");})();
+ if(ok){EV=ok.evento;document.body.classList.remove("locked");logga("apertura");
+  let q=null;try{q=JSON.parse(store.get("dsq:q:"+EV)||"null");}catch(e){}
+  if(q&&q.testo){$("txt").value=q.testo;const rd=readLocal(q.testo);last={text:q.testo,rd};paint(rd,seedOf(q.testo));blocca();}}else document.body.classList.add("denied");})();
 }
 </script>
 </body>
