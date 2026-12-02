@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.1">
-<!-- Dal sapore al quadro, versione 2.1 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="2.2">
+<!-- Dal sapore al quadro, versione 2.2 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
@@ -365,7 +365,7 @@ async function run(){
  rd=readLocal(text);$("st").textContent="";
  last={text,rd};paint(rd,seedOf(text));logga("dipingi");
  $("go").disabled=false;$("ok").disabled=false;$("cbox").hidden=true;
- $("st").textContent="Se il quadro ti sembra rappresentare in maniera astratta le emozioni che hai descritto, premi «Questo è il mio quadro»: l'opera verrà scaricata sul tuo telefono. Altrimenti puoi correggere il testo e dipingere di nuovo.";
+ $("st").textContent="Se il quadro ti sembra rappresentare in maniera astratta le emozioni che hai descritto, premi «Questo è il mio quadro» e l'opera verrà scaricata sul tuo telefono. Altrimenti puoi correggere il testo e dipingere di nuovo.";
 }
 function blocca(){$("txt").readOnly=true;$("go").hidden=true;$("ok").hidden=true;$("cbox").hidden=true;$("dl").hidden=false;$("dl").disabled=false;
  $("done").hidden=false;$("st").textContent="";}
