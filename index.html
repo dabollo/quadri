@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.10">
-<!-- Dal sapore al quadro, versione 2.10 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="2.11">
+<!-- Dal sapore al quadro, versione 2.11 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
@@ -129,8 +129,10 @@ th,td{border-bottom:1px solid rgba(217,164,65,.2)}th{color:#e9c477}
 
 <script>
 {
-/* ACCESSO: impronte SHA-256 dei codici evento validi. "scade" = ultimo giorno valido (AAAA-MM-GG) oppure null. */
-const ACCESSI=[{h:"917fb53ea8c37f6d6cbc26ef63e7982760ee370c8d1bc8faced9d56178d4fb15",evento:"evento-1",scade:"2026-12-20"}];
+/* ACCESSO: impronte SHA-256 dei codici validi. "dal" = primo giorno valido, "scade" = ultimo giorno valido (AAAA-MM-GG) oppure null. "prova" = nessun limite di un quadro per dispositivo. */
+const ACCESSI=[{h:"917fb53ea8c37f6d6cbc26ef63e7982760ee370c8d1bc8faced9d56178d4fb15",evento:"prove",dal:null,scade:"2026-12-16",prova:true},
+ {h:"42e43ac2d845f787c7ab6db9228aa2c240f7860a00d3d253e01702148bae4161",evento:"natale-confepi-2026",dal:"2026-12-17",scade:"2026-12-20"}];
+let PROVA=false;
 /* LOG: indirizzo della web app Google Apps Script. Vuoto = nessun log. */
 const LOG_URL="https://script.google.com/macros/s/AKfycbwavmbpQgnc0UfMR-or7pj6TBtDu6ZX9bzXy7Lb-4pDiV1kMng7V2Omn8lpONUT35ph/exec";
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
@@ -374,10 +376,10 @@ async function run(){
  $("st").textContent="Se il quadro ti sembra rappresentare in maniera astratta le emozioni che hai descritto, premi «Questo è il mio quadro» e l'opera verrà scaricata sul tuo telefono. Altrimenti puoi correggere il testo e dipingere di nuovo.";
 }
 function blocca(){$("txt").readOnly=true;$("go").hidden=true;$("ok").hidden=true;$("cbox").hidden=true;$("dl").hidden=false;$("dl").disabled=false;
- $("done").hidden=false;$("st").textContent="";}
+ $("done").hidden=false;if(PROVA)$("done").textContent="Modalità prova: ricarica la pagina per realizzare un altro quadro.";$("st").textContent="";}
 $("ok").addEventListener("click",()=>{if(!last)return;$("cbox").hidden=false;$("si").focus();});
 $("no").addEventListener("click",()=>{$("cbox").hidden=true;});
-$("si").addEventListener("click",()=>{if(!last||!EV)return;store.set("dsq:q:"+EV,JSON.stringify({testo:last.text,data:new Date().toISOString()}));logga("conferma");blocca();scarica();});
+$("si").addEventListener("click",()=>{if(!last||!EV)return;if(!PROVA)store.set("dsq:q:"+EV,JSON.stringify({testo:last.text,data:new Date().toISOString()}));logga("conferma");blocca();scarica();});
 $("txt").addEventListener("input",()=>{if(!$("txt").readOnly){$("ok").disabled=true;$("cbox").hidden=true;}});
 $("go").addEventListener("click",run);
 let downloads=null;
@@ -391,11 +393,14 @@ $("dl").addEventListener("click",scarica);
 (async()=>{try{downloads=window.claude&&await window.claude.use("downloads");}catch(e){downloads=null;}})();
 
 ctx.setTransform(SC,0,0,SC,0,0);ctx.fillStyle="#efeae4";ctx.fillRect(0,0,W,H);
-(async()=>{let ok=null;try{const c=(new URLSearchParams(location.search).get("e")||"").trim().toLowerCase();
- if(c&&window.crypto&&crypto.subtle){const hh=await sha(c);ok=ACCESSI.find(a=>a.h===hh&&(!a.scade||new Date()<=new Date(a.scade+"T23:59:59")));}}catch(e){}
- if(ok){EV=ok.evento;document.body.classList.remove("locked");logga("apertura");
-  let q=null;try{q=JSON.parse(store.get("dsq:q:"+EV)||"null");}catch(e){}
-  if(q&&q.testo){$("txt").value=q.testo;const rd=readLocal(q.testo);last={text:q.testo,rd};paint(rd,seedOf(q.testo));blocca();}}else document.body.classList.add("denied");})();
+(async()=>{let ok=null,msg="";try{const c=(new URLSearchParams(location.search).get("e")||"").trim().toLowerCase();
+ if(c&&window.crypto&&crypto.subtle){const hh=await sha(c);const a=ACCESSI.find(x=>x.h===hh),now=new Date();
+  if(a){if(a.dal&&now<new Date(a.dal+"T00:00:00"))msg="Il quadro si potrà realizzare a partire dal 17 dicembre 2026, durante l'evento.";
+   else if(a.scade&&now>new Date(a.scade+"T23:59:59"))msg=a.prova?"Questo QR code di prova non è più attivo.":"L'evento si è concluso. Grazie per aver partecipato.";
+   else ok=a;}}}catch(e){}
+ if(ok){EV=ok.evento;PROVA=!!ok.prova;document.body.classList.remove("locked");logga("apertura");
+  let q=null;if(!PROVA)try{q=JSON.parse(store.get("dsq:q:"+EV)||"null");}catch(e){}
+  if(q&&q.testo){$("txt").value=q.testo;const rd=readLocal(q.testo);last={text:q.testo,rd};paint(rd,seedOf(q.testo));blocca();}}else{if(msg)document.querySelector("#gate .lead").textContent=msg;document.body.classList.add("denied");}})();
 }
 </script>
 </body>
