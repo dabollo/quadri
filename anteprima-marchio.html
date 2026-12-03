@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="2.5-anteprima-marchio">
+<!-- Dal sapore al quadro, versione 2.4 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dal sapore al quadro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Proposta A ispirata al manifesto "Emozioni d'Arte" */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+h1,h2{font-weight:400;margin:0;text-wrap:balance}
+.gold{background:linear-gradient(180deg,#fff0c2 0%,#f0c463 38%,#c98a2c 70%,#f3d58a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden}
+.hero .wrap>*:not(.deco){position:relative;z-index:1}
+.eyebrow{font-family:Cinzel,Georgia,serif;letter-spacing:.18em;font-size:clamp(12px,1.3vw,14px);margin:0 0 4px}
+.lead{max-width:52ch;margin:16px 0 0;font-size:clamp(16px,1.6vw,18px)}
+.deco{position:absolute;pointer-events:none}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,3.5vw,48px);align-items:start}
+.lab{font-size:15px;margin:0 0 10px;font-weight:700}
+textarea{width:100%;min-height:190px;font:17px/1.55 Inter,sans-serif;padding:16px;border:2px solid var(--acc);border-radius:14px;resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:600 16px Inter,sans-serif;min-height:50px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn.sec{border:2px solid var(--acc)!important}
+.status{font-size:14px;min-height:22px;margin-top:12px}
+.note{font-size:13px}
+#spec{margin:14px 0 0;padding-top:14px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#efeae4}
+.canvasbox{position:relative}
+.cbox{margin-top:14px;padding:16px 18px;border:2px solid var(--acc);border-radius:14px}.cbox p{margin:0}
+#done{margin:12px 0 0;font-weight:700;text-decoration:underline}
+.back .intro{margin:0 0 26px;max-width:40ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px 11px 0}
+th{font-weight:600;font-size:13px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:3px;vertical-align:-2px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:500}
+.tables{display:grid;gap:44px}.legend p{max-width:75ch}
+.foot .note{max-width:80ch;margin:0}
+body.locked .band:not(#gate){display:none}#gate{display:none}body.denied #gate{display:block;min-height:100vh}
+[hidden]{display:none!important}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.canvasbox{order:-1}}
+@media(max-width:600px){.acts .btn{flex:1 1 100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;opacity:.7}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+:root{color-scheme:dark;--bg:#0b1322;--ink:#efe6d4;--acc:#d9a441;--ring:rgba(217,164,65,.55)}
+body{background:repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 2px,transparent 2px 7px),repeating-linear-gradient(64deg,rgba(120,150,210,.03) 0 1px,transparent 1px 11px),radial-gradient(120% 90% at 20% 0%,#16223a 0%,#0c1424 55%,#080e1a 100%);background-attachment:fixed}
+.hero h1{font-family:"Great Vibes",cursive;font-size:clamp(56px,11vw,112px);line-height:1.15;padding:.22em .15em .1em 0;margin-top:-.05em}
+.hero .eyebrow{color:#e9c477}.hero .lead{color:#d8cdbb}
+.rule{width:90px;height:1px;border:0;background:linear-gradient(90deg,#d9a441,transparent);margin:18px 0 0}
+.desk{background:rgba(14,24,42,.78);border:1px solid rgba(217,164,65,.35);border-radius:18px;padding:clamp(18px,2.6vw,30px);backdrop-filter:blur(2px)}
+.lab{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:0;color:#f6ead2}
+textarea{background:#0f1a2e;color:#f3ead9}textarea::placeholder{color:#8c8a8a}
+.btn{background:linear-gradient(180deg,#f4d27e,#d9a441 55%,#b47a25);color:#1a1205;box-shadow:0 8px 22px -10px rgba(217,164,65,.8)}
+.btn.sec{background:transparent;color:#f0d08a;box-shadow:none}
+.status,.note{color:#b8ad9c}#spec{border-top:1px dashed rgba(217,164,65,.3)}
+.canvasbox{padding:clamp(12px,1.8vw,20px);background:linear-gradient(135deg,#f6dc93,#b47a25 30%,#f3d58a 55%,#9a6420 80%,#e8c06a);border-radius:4px;box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 40px -10px rgba(217,164,65,.35)}
+.canvasbox::after{content:"";position:absolute;inset:clamp(12px,1.8vw,20px);box-shadow:inset 0 0 0 3px #f8edd3;pointer-events:none}
+.cbox{background:#13203a}#done{color:#f0d08a}
+.back h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(20px,2.4vw,26px);letter-spacing:.06em;margin-bottom:12px}
+.back .intro{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,2.6vw,30px);color:#f0d08a}
+th,td{border-bottom:1px solid rgba(217,164,65,.2)}th{color:#e9c477}
+.t-ev{background:rgba(120,190,140,.18);color:#bfe6c9}.t-au{background:rgba(217,164,65,.18);color:#f0d08a}
+.foot{border-top:1px solid rgba(217,164,65,.25)}.foot .note{color:#a99f90}
+.stars{opacity:.9}.flA{right:-2%;top:-8%;width:min(520px,60vw)}
+@media(max-width:860px){.flA{right:-30%;top:-4%;width:85vw;opacity:.55}}
+.brandrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}.brandrow .intro{margin:0}
+.brand{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.brand img{height:clamp(96px,11vw,130px);width:auto;display:block;opacity:.92}
+.brand .mail{color:#e9c477;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(217,164,65,.45);padding-bottom:1px;white-space:nowrap}
+.brand .mail:hover{color:#f6ead2}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="locked">
+<section class="band hero" id="gate"><div class="wrap"><svg class="deco stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="inset:0;width:100%;height:100%"><g fill="#f3c86a"><circle cx="22" cy="40" r="1.3" opacity="0.9"/><circle cx="60" cy="18" r="0.8" opacity="0.7"/><circle cx="110" cy="70" r="1" opacity="0.6"/><circle cx="35" cy="150" r="0.9" opacity="0.8"/><circle cx="380" cy="250" r="1.2" opacity="0.9"/><circle cx="150" cy="22" r="0.7" opacity="0.6"/><circle cx="300" cy="280" r="0.8" opacity="0.7"/><circle cx="12" cy="240" r="1" opacity="0.7"/><circle cx="250" cy="15" r="0.6" opacity="0.5"/><circle cx="355" cy="160" r="0.9" opacity="0.8"/></g></svg><svg class="deco flA" viewBox="300 -40 460 480" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" style=""><defs><radialGradient id="a1r" cx=".72" cy=".2" r=".8"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="a1m" maskUnits="userSpaceOnUse" x="300" y="-40" width="460" height="480"><rect x="300" y="-40" width="460" height="480" fill="url(#a1r)"/></mask><filter id="a1f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs><g mask="url(#a1m)"><g filter="url(#a1f)" fill="none" stroke-linecap="round"><path d="M640,431 C500,371 430,231 499,141 S649,20 719,-10" stroke="#6e0c12" stroke-width="17.5" opacity="0.73"/><path d="M640,430 C500,370 430,230 500,140 S650,20 720,-10" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 9 11 19 12 29 5 7 10 13 5 6 11 29 3"/><path d="M629,429 C487,369 415,229 484,139 S630,19 698,-10" stroke="#6e0c12" stroke-width="19.2" opacity="0.84"/><path d="M615,416 C471,358 397,219 463,130 S605,13 672,-15" stroke="#a3181a" stroke-width="18.1" opacity="0.82"/><path d="M617,418 C474,360 401,221 467,132 S611,14 677,-15" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="14 10 22 6 20 6 24 7 19 3 25 4 18 7 17 11"/><path d="M609,416 C464,357 389,219 455,130 S595,13 660,-16" stroke="#6e0c12" stroke-width="12.9" opacity="0.57"/><path d="M598,413 C452,355 376,216 439,128 S577,11 640,-17" stroke="#c9301d" stroke-width="13.7" opacity="0.89"/><path d="M597,410 C451,352 374,214 438,126 S575,10 638,-18" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="25 3 10 6 5 10 16 9 17 4 22 6 28 7 14 4"/><path d="M584,415 C436,357 358,218 419,130 S552,13 614,-16" stroke="#a3181a" stroke-width="17.2" opacity="0.55"/><path d="M574,406 C424,348 344,211 404,123 S534,8 594,-20" stroke="#c9301d" stroke-width="10.0" opacity="0.73"/><path d="M573,408 C423,350 343,212 403,125 S533,9 593,-19" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="27 5 17 9 7 9 17 6 4 7 29 12 13 3 10 5"/><path d="M564,397 C413,340 331,204 390,117 S517,4 576,-23" stroke="#f08a2a" stroke-width="9.8" opacity="0.64"/><path d="M554,396 C401,339 318,203 376,116 S500,3 557,-24" stroke="#e0552a" stroke-width="7.7" opacity="0.58"/><path d="M553,394 C400,338 317,201 374,115 S498,2 555,-24" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 4 12 15 8 23 10 8 12 19 12 8 9 9 5"/><path d="M542,397 C387,340 302,203 358,117 S478,3 534,-23" stroke="#e0552a" stroke-width="13.1" opacity="0.74"/><path d="M531,389 C375,333 289,197 343,111 S460,-1 514,-27" stroke="#f08a2a" stroke-width="6.9" opacity="0.57"/><path d="M529,389 C373,333 286,197 339,111 S456,-1 510,-27" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="7 3 20 7 11 9 12 9 30 12 19 7 20 5 27 4"/><path d="M520,387 C362,332 274,196 326,110 S440,-1 492,-27" stroke="#e0552a" stroke-width="7.7" opacity="0.87"/><path d="M510,377 C350,322 261,187 311,103 S422,-7 473,-31" stroke="#f6b245" stroke-width="7.5" opacity="0.57"/><path d="M513,377 C353,322 264,187 315,103 S427,-7 478,-31" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="13 8 20 12 8 4 15 5 18 8 25 11 22 5 22 3"/><path d="M496,376 C334,321 243,187 291,102 S398,-7 446,-32" stroke="#f08a2a" stroke-width="9.8" opacity="0.58"/><path d="M483,372 C319,318 225,183 272,99 S374,-9 421,-33" stroke="#f6b245" stroke-width="5.2" opacity="0.71"/><path d="M480,373 C316,318 222,184 267,100 S369,-9 415,-33" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="15 3 27 5 29 8 15 4 25 10 6 9 29 3 19 12"/><path d="M474,364 C309,311 214,177 259,94 S360,-13 405,-36" stroke="#f6b245" stroke-width="4.8" opacity="0.59"/></g></g></svg><p class="eyebrow">Emozioni d'Arte · 17–20 dicembre 2026</p><h1 class="gold">Dal sapore al quadro</h1><hr class="rule"><p class="lead">Questa pagina si apre inquadrando il QR code dell'evento.</p></div></section>
+<section class="band hero"><div class="wrap">
+  <svg class="deco stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="inset:0;width:100%;height:100%"><g fill="#f3c86a"><circle cx="22" cy="40" r="1.3" opacity="0.9"/><circle cx="60" cy="18" r="0.8" opacity="0.7"/><circle cx="110" cy="70" r="1" opacity="0.6"/><circle cx="35" cy="150" r="0.9" opacity="0.8"/><circle cx="380" cy="250" r="1.2" opacity="0.9"/><circle cx="150" cy="22" r="0.7" opacity="0.6"/><circle cx="300" cy="280" r="0.8" opacity="0.7"/><circle cx="12" cy="240" r="1" opacity="0.7"/><circle cx="250" cy="15" r="0.6" opacity="0.5"/><circle cx="355" cy="160" r="0.9" opacity="0.8"/></g></svg><svg class="deco flA" viewBox="300 -40 460 480" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" style=""><defs><radialGradient id="a2r" cx=".72" cy=".2" r=".8"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="a2m" maskUnits="userSpaceOnUse" x="300" y="-40" width="460" height="480"><rect x="300" y="-40" width="460" height="480" fill="url(#a2r)"/></mask><filter id="a2f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs><g mask="url(#a2m)"><g filter="url(#a2f)" fill="none" stroke-linecap="round"><path d="M640,431 C500,371 430,231 499,141 S649,20 719,-10" stroke="#6e0c12" stroke-width="17.5" opacity="0.73"/><path d="M640,430 C500,370 430,230 500,140 S650,20 720,-10" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 9 11 19 12 29 5 7 10 13 5 6 11 29 3"/><path d="M629,429 C487,369 415,229 484,139 S630,19 698,-10" stroke="#6e0c12" stroke-width="19.2" opacity="0.84"/><path d="M615,416 C471,358 397,219 463,130 S605,13 672,-15" stroke="#a3181a" stroke-width="18.1" opacity="0.82"/><path d="M617,418 C474,360 401,221 467,132 S611,14 677,-15" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="14 10 22 6 20 6 24 7 19 3 25 4 18 7 17 11"/><path d="M609,416 C464,357 389,219 455,130 S595,13 660,-16" stroke="#6e0c12" stroke-width="12.9" opacity="0.57"/><path d="M598,413 C452,355 376,216 439,128 S577,11 640,-17" stroke="#c9301d" stroke-width="13.7" opacity="0.89"/><path d="M597,410 C451,352 374,214 438,126 S575,10 638,-18" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="25 3 10 6 5 10 16 9 17 4 22 6 28 7 14 4"/><path d="M584,415 C436,357 358,218 419,130 S552,13 614,-16" stroke="#a3181a" stroke-width="17.2" opacity="0.55"/><path d="M574,406 C424,348 344,211 404,123 S534,8 594,-20" stroke="#c9301d" stroke-width="10.0" opacity="0.73"/><path d="M573,408 C423,350 343,212 403,125 S533,9 593,-19" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="27 5 17 9 7 9 17 6 4 7 29 12 13 3 10 5"/><path d="M564,397 C413,340 331,204 390,117 S517,4 576,-23" stroke="#f08a2a" stroke-width="9.8" opacity="0.64"/><path d="M554,396 C401,339 318,203 376,116 S500,3 557,-24" stroke="#e0552a" stroke-width="7.7" opacity="0.58"/><path d="M553,394 C400,338 317,201 374,115 S498,2 555,-24" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="22 6 4 12 15 8 23 10 8 12 19 12 8 9 9 5"/><path d="M542,397 C387,340 302,203 358,117 S478,3 534,-23" stroke="#e0552a" stroke-width="13.1" opacity="0.74"/><path d="M531,389 C375,333 289,197 343,111 S460,-1 514,-27" stroke="#f08a2a" stroke-width="6.9" opacity="0.57"/><path d="M529,389 C373,333 286,197 339,111 S456,-1 510,-27" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="7 3 20 7 11 9 12 9 30 12 19 7 20 5 27 4"/><path d="M520,387 C362,332 274,196 326,110 S440,-1 492,-27" stroke="#e0552a" stroke-width="7.7" opacity="0.87"/><path d="M510,377 C350,322 261,187 311,103 S422,-7 473,-31" stroke="#f6b245" stroke-width="7.5" opacity="0.57"/><path d="M513,377 C353,322 264,187 315,103 S427,-7 478,-31" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="13 8 20 12 8 4 15 5 18 8 25 11 22 5 22 3"/><path d="M496,376 C334,321 243,187 291,102 S398,-7 446,-32" stroke="#f08a2a" stroke-width="9.8" opacity="0.58"/><path d="M483,372 C319,318 225,183 272,99 S374,-9 421,-33" stroke="#f6b245" stroke-width="5.2" opacity="0.71"/><path d="M480,373 C316,318 222,184 267,100 S369,-9 415,-33" stroke="#ffe1a0" stroke-width=".9" opacity=".55" stroke-dasharray="15 3 27 5 29 8 15 4 25 10 6 9 29 3 19 12"/><path d="M474,364 C309,311 214,177 259,94 S360,-13 405,-36" stroke="#f6b245" stroke-width="4.8" opacity="0.59"/></g></g></svg>
+  <p class="eyebrow">Emozioni d'Arte · 17–20 dicembre 2026</p><h1 class="gold">Dal sapore al quadro</h1>
+  <hr class="rule">
+  <p class="lead">Scrivi liberamente nel secondo riquadro cosa hai provato durante la degustazione; il testo che scriverai verrà letto e tradotto in una tela astratta che rappresenterà le tue emozioni.</p>
+</div></section>
+<section class="band studio"><div class="wrap">
+  <div class="main">
+    <div class="desk">
+      <div class="lab" id="lab-t" style="font-weight:700">Descrivi qui le sensazioni provate:</div>
+      <textarea id="txt" aria-labelledby="lab-t" placeholder="Scrivi liberamente: sapori, ricordi, sensazioni, emozioni…"></textarea>
+      <div class="acts">
+        <button class="btn" id="go">Leggi e dipingi</button>
+        <button class="btn sec" id="ok" disabled style="border:2px solid var(--acc)">Questo è il mio quadro</button>
+        <button class="btn sec" id="dl" disabled hidden style="border:2px solid var(--acc)">Scarica qui questo quadro</button>
+      </div>
+      <div class="cbox" id="cbox" hidden><p>Confermi? Dopo la conferma il quadro resta fissato, non potrai più modificarlo e verrà scaricato sul tuo telefono.</p><div class="acts" style="margin-top:8px"><button class="btn" id="si">Sì, è il mio quadro</button><button class="btn sec" id="no">Annulla</button></div></div>
+      <p id="done" hidden style="margin:12px 0 0;font-weight:700;text-decoration:underline">Hai già realizzato il tuo quadro. Puoi scaricarlo quando vuoi.</p>
+      <div class="status" id="st" role="status"></div>
+      <p class="note" id="spec">File PNG, 2400 × 3000 pixel, proporzione 4:5. Stampa consigliata: 40 × 50 cm (circa 150 dpi). Massima nitidezza fino a 20 × 25 cm (300 dpi). Limite massimo 61 × 76 cm (100 dpi), solo per una visione a distanza: oltre, la stampa perde definizione.</p>
+    </div>
+    <div class="canvasbox"><canvas id="cv" width="2400" height="3000" aria-label="Tela generata dal testo"></canvas></div>
+  </div>
+</div></section>
+
+<section class="band back"><div class="wrap tables">
+  <div class="brandrow">
+    <p class="intro">Come le tue parole diventano colore e forma.</p>
+    <div class="brand"><img src="confepi.png" alt="CONF.E.P.I. Confederazione Europea Professionisti e Imprese" width="314" height="420"><a class="mail" href="mailto:INDIRIZZO@DA-INDICARE">INDIRIZZO@DA-INDICARE</a></div>
+  </div>
+  <div>
+    <h2>Codice di lettura e resa dei gruppi</h2>
+    <p class="note">Gruppi ricavati dalle dimensioni e dalle ricerche sulle “scale di Ginevra sugli odori (GEOS e derivate)”, con l'aggiunta dell'emozione mossa dalla nostalgia.</p>
+    <table class="stack"><thead><tr><th>Gruppo</th><th>Che cosa legge</th><th>Indizi tipici</th><th>Resa visiva</th></tr></thead><tbody id="tg"></tbody></table>
+  </div>
+  <div>
+    <h2>Gusti, consistenze, intensità</h2>
+    <table class="stack"><thead><tr><th>Elemento</th><th>Colore</th><th>Forma o gesto</th><th>Base</th></tr></thead><tbody id="tt"></tbody></table>
+  </div>
+  <div class="legend">
+    <h2>Leggenda</h2>
+    <p><span class="tag t-ev">base sperimentale</span> La corrispondenza poggia su ricerche pubblicate più volte nel corso degli ultimi anni e dell'ultimo decennio. Riguarda i cinque gusti di base: negli esperimenti sulle corrispondenze tra sensi (Spence e colleghi, Università di Oxford) la maggior parte delle persone associa in modo abbastanza costante il dolce al rosa e al rosso e alle forme tonde, il salato al bianco e al blu, l'acido al giallo e al verde e alle forme spigolose, l'amaro ai verdi scuri, ai neri e ai marroni e alle forme spigolose, l'umami al rosso-arancio. È ovviamente solo una tendenza statistica, non una legge valida per tutti.</p>
+    <p><span class="tag t-au">scelta d'autore</span> La corrispondenza è fondata sulla resa dei sei gruppi emotivi, con l'aggiunta delle consistenze e dell'intensità. Non esiste un consenso scientifico su che colore o che forma abbia un'emozione: queste scelte sono interpretazioni artistiche dettate dall'esperienza nell'analisi di centinaia di quadri.</p>
+  </div>
+</div></section>
+<footer class="band foot"><div class="wrap"><p class="note">Questa pagina registra in forma anonima l'apertura, l'uso dei pulsanti e il tipo di dispositivo, solo per contare le visite. Il testo che scrivi non viene inviato: resta sul tuo dispositivo, dove la pagina conserva anche il quadro confermato per mostrartelo di nuovo.</p></div></footer>
+
+<script>
+{
+/* ACCESSO: impronte SHA-256 dei codici evento validi. "scade" = ultimo giorno valido (AAAA-MM-GG) oppure null. */
+const ACCESSI=[{h:"917fb53ea8c37f6d6cbc26ef63e7982760ee370c8d1bc8faced9d56178d4fb15",evento:"evento-1",scade:"2026-12-20"}];
+/* LOG: indirizzo della web app Google Apps Script. Vuoto = nessun log. */
+const LOG_URL="";
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+let sess=store.get("dsq:id");if(!sess){sess=Math.random().toString(36).slice(2,10);store.set("dsq:id",sess);}
+let EV=null;
+const disp=()=>{const u=navigator.userAgent;if(/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"tablet";if(/Mobi|Android|iPhone|iPod/i.test(u))return"telefono";return"computer";};
+function logga(az){if(!LOG_URL||!EV)return;const b=JSON.stringify({evento:EV,azione:az,dispositivo:disp(),sessione:sess});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(LOG_URL,new Blob([b],{type:"text/plain"})))return;}catch(e){}
+ try{fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:b});}catch(e){}}
+async function sha(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const G={
+ benessere:{n:"Benessere",def:"gioia, appagamento, piacere semplice",ind:"buono, felice, delizioso, sorriso",vis:"grandi forme tonde e luminose, raggianti",pal:["#F2B33D","#F08A4B","#F7D9A8","#FFF3DC"],
+  k:["felic","gioi","content","sorris","allegr","soddisf","appag","piacevol","delizi","buonissim","festa","luminos","sole","grat","godur"]},
+ calma:{n:"Calma",def:"pace, rilassamento, tepore",ind:"sereno, tranquillo, avvolgente, lento",vis:"lunghe fasce orizzontali, basso contrasto",pal:["#7FA7B5","#A9C4C0","#DCE6E2","#EEF3F1"],
+  k:["calm","pace","seren","rilass","tranquill","quiet","lent","silenz","ripos","comod","tepor","abbracc","coccol","stanch"]},
+ energia:{n:"Energia",def:"vivacità, risveglio, slancio",ind:"fresco, esplosivo, frizzante, mi ha svegliato",vis:"colpi diagonali rapidi, schizzi saturi",pal:["#E4322B","#FFB000","#1F6FD1","#FFF8EC"],
+  k:["energ","vivac","esplos","scatt","svegl","caric","brio","vibran","elettr","potent","adrenal","scintill","schiaff","sferz","grint"]},
+ sensualita:{n:"Sensualità",def:"desiderio, piacere del corpo, seduzione",ind:"vellutato, setoso, caldo, avvolgente",vis:"curve a S spesse, velature profonde",pal:["#7A1F3D","#B8405E","#E9A6A1","#F6E4E2"],
+  k:["sensual","vellut","sedu","desider","eroti","voluttu","carezz","pelle","baci","passion","setos","peccamin","lussur","intrig","avvolgent"]},
+ nostalgia:{n:"Nostalgia",def:"memoria, persone e luoghi del passato",ind:"mi ricorda, nonna, da bambino, una volta",vis:"rettangoli sbiaditi sovrapposti, vignetta",pal:["#B08A5B","#D9C29A","#6E5A45","#F1E8D8"],
+  k:["ricord","nonn","infanzi","bambin","mamma","madre","padre","papa","passat","una volta","vecch","antic","tradizion","domenic","paese","memori","nostalg","come quando","malincon"]},
+ disagio:{n:"Disagio",def:"fastidio, spiazzamento, eccesso",ind:"pesante, strano, troppo, aggressivo",vis:"linee spezzate e grovigli fuori centro",pal:["#9DB51F","#3A3A2E","#5E4B6B","#E6E4D8"],
+  k:["disgust","schif","disagi","fastid","pesant","stucchev","nause","sgradevol","stran","spiaz","inquiet","aggressiv","eccessiv","troppo","metallic","rancid","acre","imbarazz","confus","scontros","duro"]}
+};
+const T={
+ dolce:{n:"Dolce",c:["#F28FB0","#E23D5A"],f:"cerchi morbidi",b:"ev",k:["dolc","zuccher","miel","caramell","vanigli","cioccolat","marmellat","candit","matur","crema","baba"]},
+ salato:{n:"Salato",c:["#FFFFFF","#5B8FD6"],f:"puntini fitti",b:"ev",k:["salat","sapid","sale","mare","marin","iod","salmastr","acciug","oliv","ostric"]},
+ acido:{n:"Acido",c:["#F2E33A","#9ACD32"],f:"schegge triangolari",b:"ev",k:["acid","aspr","agrum","limon","citric","agr","acerb","pompelm","lime"]},
+ amaro:{n:"Amaro",c:["#1E3B2B","#2B1D14"],f:"poligoni spigolosi scuri",b:"ev",k:["amar","tostat","caffe","cacao","liquiriz","rabarb","carbon","fum","bruciat","tabacc"]},
+ umami:{n:"Umami",c:["#C8532B","#E07A3A"],f:"masse tonde dense",b:"ev",k:["umami","brod","parmig","fungh","tartuf","carne","ragu","soia","stagionat","pomodor"]}
+};
+const X={
+ morbido:{n:"Morbido",k:["morbid","vellut","cremos","setos","rotond","burros","tiepid"]},
+ frizzante:{n:"Frizzante",k:["frizz","bollicin","spumant","effervesc","perlage","pizzic"]},
+ secco:{n:"Secco",k:["secc","tannic","astring","ruvid","asciutt","polver","duro"]}
+};
+const INT=["molto","tanto","tantissim","incredibil","pazzesc","fortissim","enorm","assolut","travolg","pur","dolcissim","esagerat"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||0));
+const L=(s)=>s.trim().split(/\s*,\s*/);
+G.benessere.k=L(`felic,gioi,content,sorris,sorrid,allegr,soddisf,appag,piacevol,piacer,delizi,buonissim,buono$,buona$,buoni$,buone$,festa,festos,luminos,sole$,solar,grat,godur,goder,godut,entusias,meravigl,stupend,splendid,fantastic,favolos,eccezional,ottim,squisit,prelibat,gustos,sublim,divin,paradis,estasi,estatic,beato,beata,armoni,equilibrat,perfett,magnific,sfizios,golos,ghiott,appetitos,rinfranc,ristor,spettacol,top$,mmm,gradevol,bell,riuscit,gioiell,capolavor,emozionant,commovent,commoss,grazie,premiant,consolant,radios,raggiant,sereno e felice,che bello,che buono,mi e piaciut,mi piace,mi ha conquistat,da rifare,ne vorrei ancora,ancora$,bis$`);
+G.calma.k=L(`calm,pace$,pacat,pacific,seren,rilass,tranquill,quiet,lento$,lenta$,lenti$,lente$,lentezz,lentam,silenz,ripos,comod,tepor,abbracc,coccol,rassicur,confort,consol,protett,delicat,gentil,garbat,sobri,soffic,ovattat,sospes,respir,distens,rallent,contempl,medit,sospir,sonn,pigr,ozio,divano,camino,stanch,quieto,placid,mansuet,docil,riposant,rilassant,leggerezz,leggero,leggera,legger,equilibri,pulizi,nitid,limpid,trasparent,sussurr,piano piano,con calma,senza fretta,mi ha rilassat`);
+G.energia.k=L(`energ,vivac,vivo$,viva$,vital,esplos,scatt,svegl,caric,brio,vibran,elettr,potent,adrenal,scintill,schiaff,sferz,grint,fresc,deciso,decisa,sprint,rapid,veloc,scoss,sussult,frust,dinamic,euforic,euforia,sorpres,sorprend,inaspett,stupit,accend,acces,fuoco$,fiamm,incend,piccant,peperoncin,speziat,spezi,zenzer,pepe$,pepat,risvegli,tonic,rinvigor,ricaric,galvaniz,eccit,ritm,ball,danz,bomba,botta,pugno,colpo,esuberant,scoppiettant,frizzant,nervos,tesa$,teso$,tensione,verticale,slancio,vigor,vigoros,carico,impetuos,travolgent,tuffo,salto,corsa,uragano,tempesta,mi ha svegliat,mi ha dato la carica,una scossa`);
+G.sensualita.k=L(`sensual,sensuos,vellut,sedu,desider,eroti,voluttu,carezz,pelle$,baci$,bacio$,baciar,passion,setos,peccamin,lussur,intrig,avvolgent,avvolg,sinuos,languid,langu,struggent,ammali,fascin,malizi,provocant,tentaz,tentator,proibit,intim,brivid,innamor,amor,amant,romantic,corteggi,flirt,attrazion,attraent,carnal,corpo$,labbr,sexy,sess,orgasm,lasciv,opulent,suadent,ipnotic,magnetic,ammiccant,conturbant,peccato$,tentatric,seducent,ardent,focos,bollent,desiderio,mi ha sedott,da far girare la testa`);
+G.nostalgia.k=L(`ricord,nonn,infanzi,bambin,mamma,madre,padre,papa,zia$,zio$,zii$,passat,una volta,vecch,antic,tradizion,domenic,paese,memori,nostalg,come quando,malincon,rimpiant,rimpiang,tempi andati,casa di,a casa,famigl,natal,pasqu,estati,vacanz,scuol,gioventu,giovinezz,da ragazz,da piccol,quando ero,cucina di,sapore di una volta,mi riporta,riportat,ritorn,tornare indietro,rievoc,evoc,reminisc,mi manca,mi mancano,perdut,lontan,struggim,dolceamar,foto,album,merend,cortile,mi ha fatto pensare,mi fa pensare,mi ricorda,sembra di essere,come da,di una volta,ai tempi,anni fa,una vita fa,emigr,radici,terra mia,casa mia,profumo di casa,sapore di casa,sagra,campagna,orto$,vendemmi`);
+G.disagio.k=L(`disgust,schif,disagi,fastid,pesant,stucchev,nause,sgradevol,stran,spiaz,inquiet,aggressiv,eccessiv,troppo,metallic,rancid,acre,imbarazz,confus,scontros,duro,cattiv,orribil,orrend,terribil,pessim,deludent,delus,insipid,annacquat,slavat,stanti,ammuffit,muff,ossidat,spento,spenta,sbilanciat,scompost,sgraziat,grezz,rozz,volgar,invadent,prepotent,ansia,ansios,angosci,irritat,irritant,ripugn,vomit,soffoc,chiuso,chiusa,sgradit,odio$,odiat,stomac,indigest,imbevibil,immangiabil,difett,sbagliat,squilibrat,disarmon,stonat,fuori posto,tappo$,non mi e piaciut,non mi piace,per niente buon,non e buon,da buttare,mai piu,che schifo,mi ha disgustat,mi ha deluso,senza anima,anonimo,anonima,banale,piatto e,inutil`);
+T.dolce.k=L(`dolc,zuccher,miel,caramell,vanigli,cioccolat,marmellat,candit,matur,crema,baba,sciropp,confettur,torta,biscott,pasticc,dessert,gelat,panna,frutt,cilieg,fragol,lampon,albicocc,dattero,datteri,uvetta,passit,amabil,abboccat,nutella,zuccherin,mandorl,nocciol,croissant,brioche,sfogliatell,pastier,meringh,cannoli,cassat,tiramisu,budino,sorbett,frolla,glassat,pralin,torron,marzapan,banana,mango,melone,anguria,cocco,pesca$,pesche$,prugn,mora$,more$,ribes,mirtill,vino dolce`);
+T.salato.k=L(`salat,sapid,sale$,mare$,marin,iod,salmastr,acciug,alic,oliv,ostric,salin,salamoi,capper,bottarg,prosciutt,mineral,salsedin,scogli,conchigl,crostace,cozz,vongol,gamber,scampi,riccio di mare,pecorin,feta,patatin,salatin,crackers,cracker,taralli,grissin,baccal,sarde,aringh,salmon,affumicato di mare,sapidita`);
+T.acido.k=L(`acid,aspr,agrum,limon,citric,agro$,agra$,agrett,agrodolc,acerb,pompelm,lime$,aceto,acet,pungent,freschezz,mela verde,kiwi,yogurt,taglient,aranc,mandarin,cedr,bergamott,ribes rosso,lampone acerbo,uva spina,frutto della passione,maracuj,ananas,tamarind,sottacet,cetriol,crauti,kombuch,acidul,vivace di acidita`);
+T.amaro.k=L(`amar,tostat,caffe,cacao,liquiriz,rabarb,carbon,fum,affumic,bruciat,tabacc,carciof,radicch,cicori,rucol,genzian,chinott,fondent,luppol,birra,legno$,legnos,tostatur,cuoio,catram,espresso,ristrett,grano tostato,orzo,cacao amaro,pompelmo rosa,scorza,buccia,mallo,noce$,noci$,cime di rapa,friariell,broccol,senape,assenzio,vermut,bitter,campari,amaretto`);
+T.umami.k=L(`umami,brod,parmig,grana$,fungh,porcin,champign,tartuf,carne$,carni$,ragu,soia,stagionat,pomodor,formagg,sugo,sughi,salsicc,arrost,grigliat,brasat,stufat,bollit,salum,alghe,alga$,miso,dado$,saporit,carnos,terros,sottobosc,glutammat,acciughe sotto sale,dashi,ramen,provol,mozzarell,burrata,caciocaval,gorgonzol,speck,pancett,guancial,lardo,bistecc,polpett,genovese,parmigiana,lasagn,amatriciana,carbonara,cacio e pepe`);
+X.morbido.k=L(`morbid,vellut,cremos,setos,rotond,burros,tiepid,soffic,lisc,tener,grass,unt,oleos,olios,pastos,dens,si scioglie,sciogl,fondent,avvolgent,carezzevol,spumos,mousse,budino,polpos,succos,succulent,rotondita`);
+X.frizzante.k=L(`frizz,bollicin,spumant,effervesc,perlage,pizzic,gassat,gassos,champag,prosecc,franciacort,trento doc,metodo classico,schium,crepit,scoppiett,mousse fine,soda$,seltz,tonica,cola$,spritz`);
+X.secco.k=L(`secc,tannic,tannin,astring,ruvid,asciutt,polver,duro,allapp,granulos,sabbios,gessos,legnos,croccant,friabil,arid,graffi,ruvido,spigolos,abrasiv,polveros,brut$,extra brut,pas dose`);
+INT.length=0;INT.push(...L(`molto,tanto,tantissim,incredibil,pazzesc,fortissim,enorm,assolut,travolg,puro$,pura$,esagerat,estrem,super,iper,davvero,veramente,proprio,total,intens,devastant,sconvolg,assurd,impressionant,straordinar,spaventos,clamoros,indescrivibil,indimenticabil,unico$,unica$,troppo,mai provat,da urlo,da paura,da impazzire,da morire`));
+const NEG=new Set(["non","niente","nulla","senza","mai","nessun","nessuna","nessuno","neanche","nemmeno","neppure","zero"]);
+const SOFT=new Set(["poco","poca","pochi","poche","appena","leggermente","vagamente","lievemente","quasi","un","po"]);
+const SOFTN=new Set(["troppo","molto","tanto","proprio","cosi","particolarmente"]);
+const POS=new Set(["benessere","calma","energia","sensualita"]);
+const ALLW=[G,T,X].flatMap(o=>Object.values(o).flatMap(d=>d.k)).concat(INT).filter(s=>!s.includes(" "));
+function wmatch(w,s){return s.endsWith("$")?w===s.slice(0,-1):w.startsWith(s);}
+function near(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0,j=0,e=0;
+ while(i<la&&j<lb){if(a[i]===b[j]){i++;j++;continue;}if(++e>1)return false;
+  if(la>lb)i++;else if(lb>la)j++;else if(i+1<la&&a[i]===b[j+1]&&a[i+1]===b[j]){i+=2;j+=2;}else{i++;j++;}}
+ return e+(la-i)+(lb-j)<=1;}
+function fuzzy(w,s){if(s.endsWith("$")||s.length<6||w.length<s.length-1)return false;const L0=s.length;return near(w.slice(0,L0),s)||near(w.slice(0,L0+1),s)||near(w.slice(0,L0-1),s);}
+function scan(raw){
+ const t=norm(raw),tk=[],cl=[];t.split(/[,.;:!?\n()]+/).forEach((c,ci)=>c.split(/[^a-z]+/).filter(Boolean).forEach(w=>{tk.push(w);cl.push(ci);}));const pad=" "+tk.join(" ")+" ";
+ const out={g:{},t:{},x:{},int:0,kw:new Set()};
+ const exact=tk.map(w=>ALLW.some(s=>wmatch(w,s)));
+ const isBen=i=>i<tk.length&&G.benessere.k.some(s=>!s.includes(" ")&&wmatch(tk[i],s));
+ const mod=i=>{let m=1;for(let j=Math.max(0,i-3);j<i;j++){if(cl[j]!==cl[i])continue;const w=tk[j];if(NEG.has(w)){m=SOFTN.has(tk[j+1])&&j+1<i?.5:0;}else if(SOFT.has(w)&&m===1&&w!=="un")m=.5;}return m;};
+ const pass=(lists,acc,isG)=>{for(const[id,d]of Object.entries(lists)){acc[id]=acc[id]||0;const idx=new Set();
+  for(const s of d.k){
+   if(s.includes(" ")){let p=0,c=0,ng=0;while((p=pad.indexOf(" "+s,p))>=0){const before=pad.slice(0,p).trim().split(" ").pop();if(NEG.has(before)&&!s.startsWith("non "))ng++;else c++;p+=s.length;}if(c){acc[id]+=c;out.kw.add(s);}if(ng&&isG&&POS.has(id))out.g.disagio=(out.g.disagio||0)+.6*ng;continue;}
+   tk.forEach((w,i)=>{if(wmatch(w,s)||(!exact[i]&&fuzzy(w,s)))idx.add(i);});}
+  for(const i of idx){if(isG&&id==="disagio"&&tk[i]==="troppo"&&isBen(i+1))continue;const m=mod(i);acc[id]+=m;if(m>0)out.kw.add(tk[i]);else if(isG&&POS.has(id))out.g.disagio=(out.g.disagio||0)+.6;}}};
+ pass(G,out.g,true);pass(T,out.t,false);pass(X,out.x,false);
+ tk.forEach(w=>{if(INT.some(s=>!s.includes(" ")&&wmatch(w,s))||/issim/.test(w))out.int++;});
+ for(const s of INT)if(s.includes(" ")&&pad.includes(" "+s))out.int++;
+ out.int+=(raw.match(/(^|[^A-Za-zÀ-ÿ])[A-ZÀ-Ý]{4,}(?![A-Za-zÀ-ÿ])/g)||[]).length;
+ return out;}
+
+$("tg").innerHTML=Object.values(G).map(g=>`<tr><td><span class="sw" style="background:${g.pal[0]}"></span><span class="sw" style="background:${g.pal[1]}"></span> ${g.n}</td><td>${g.def}</td><td>${g.ind}</td><td>${g.vis} <span class="tag t-au">scelta d'autore</span></td></tr>`).join("");
+$("tt").innerHTML=Object.values(T).map(t=>`<tr><td>${t.n}</td><td><span class="sw" style="background:${t.c[0]};outline:1px solid var(--line)"></span><span class="sw" style="background:${t.c[1]}"></span></td><td>${t.f}</td><td><span class="tag t-ev">base sperimentale</span></td></tr>`).join("")
+ +`<tr><td>Morbido</td><td>velature chiare</td><td>bordi sfumati, veli</td><td><span class="tag t-au">scelta d'autore</span></td></tr>`
+ +`<tr><td>Frizzante</td><td>bianco</td><td>bollicine</td><td><span class="tag t-au">scelta d'autore</span></td></tr>`
+ +`<tr><td>Secco</td><td>tono del gruppo dominante</td><td>tratteggio asciutto</td><td><span class="tag t-au">scelta d'autore</span></td></tr>`
+ +`<tr><td>Intensità</td><td>saturazione, contrasto</td><td>numero e forza dei segni</td><td><span class="tag t-au">scelta d'autore</span></td></tr>`;
+
+function readLocal(text){
+ const sc=scan(text),g={},kw=sc.kw;let tot=0;
+ for(const id in G){g[id]=sc.g[id]||0;tot+=g[id];}
+ const empty=tot===0;
+ for(const id in g)g[id]=empty?(id==="calma"?60:id==="benessere"?40:0):Math.round(100*g[id]/tot);
+ const gu={};for(const id in T)gu[id]=clamp((sc.t[id]||0)*0.4,0,1);
+ const co={};for(const id in X)co[id]=clamp((sc.x[id]||0)*0.5,0,1);
+ const ex=Math.min(3,(text.match(/!/g)||[]).length);
+ const intens=clamp(0.4+0.08*ex+0.1*sc.int+0.03*tot,0.15,1);
+ const dom=Object.entries(g).sort((a,b)=>b[1]-a[1])[0][0];
+ const S={benessere:"Un piacere diretto, senza ombre.",calma:"Più quiete che sorpresa.",energia:"Un risveglio, qualcosa che accende.",sensualita:"Un piacere del corpo, lento.",nostalgia:"Il sapore porta altrove, a un tempo o a una persona.",disagio:"Qualcosa non torna, e resta addosso."};
+ const o={gruppi:g,gusti:gu,consistenza:co,intensita:intens,sottotesto:empty?"Nessuna parola emotiva riconosciuta dal lessico.":S[dom],parole_chiave:[...kw].slice(0,10),fonte:"Lettura locale: lessico esteso, tollerante a errori e negazioni."};
+ o.momenti=moments(text,g,null);o.testoLen=text.length;o.comp=chooseComp(o);return o;
+}
+function segments(text){
+ let s=text.replace(/\s+/g," ").split(/(?<=[.!?;:])\s+|,?\s+(?=(?:poi|ma|però|pero|invece|alla fine|dopo|infine)\s)/i).map(x=>x.trim()).filter(Boolean);
+ for(let i=s.length-2;i>=0;i--)if(s[i].length<=4){s.splice(i,2,s[i]+" "+s[i+1]);}
+ while(s.length>6){let k=0;for(let i=1;i<s.length-1;i++)if(s[i].length<s[k].length)k=i;s.splice(k,2,s[k]+" "+s[k+1]);}
+ return s.length?s:[text];
+}
+function moments(text,glob,forced){
+ const segs=segments(text);let prev=null;
+ const domG=Object.entries(glob).sort((a,b)=>b[1]-a[1])[0][0];
+ return segs.map((sg,i)=>{
+  const sc=scan(sg);let best=null,bn=0;
+  for(const id in G){const n=sc.g[id]||0;if(n>bn){bn=n;best=id;}}
+  const gu={};for(const id in T)gu[id]=(sc.t[id]||0)>0?1:0;
+  const ex=Math.min(3,(sg.match(/!/g)||[]).length);
+  let g=forced&&forced[i]&&G[forced[i].gruppo]?forced[i].gruppo:best||prev||domG;prev=g;
+  const it=forced&&forced[i]&&forced[i].intensita!=null?clamp(forced[i].intensita,.15,1):clamp(.35+.1*ex+.12*sc.int+.06*bn,.15,1);
+  return{testo:sg,gruppo:g,intensita:it,gusti:gu};
+ });
+}
+function chooseComp(rd){
+ const g=rd.gruppi,M=rd.momenti,top=Object.entries(g).sort((a,b)=>b[1]-a[1])[0][0];
+ const distinct=new Set(M.map(m=>m.gruppo)).size;
+ if(g.disagio>=25&&(g.benessere+g.sensualita+g.energia)>=25)return{id:"frattura",d:"piacere e disagio convivono: la tela si spacca in due"};
+ if(top==="energia"&&rd.intensita>=.6)return{id:"esplosione",d:"energia forte: tutto parte da un punto"};
+ if(distinct>=2&&M.length>=2)return{id:"percorso",d:"l'assaggio cambia nel tempo: la tela si legge come un percorso"};
+ if(top==="calma"||top==="nostalgia")return{id:"orizzonte",d:"quiete o memoria: strati orizzontali attorno a una linea"};
+ if(rd.testoLen<70||rd.intensita<.3)return{id:"vuoto",d:"testo breve o sommesso: un nucleo piccolo e molto spazio"};
+ return{id:"centro",d:"un'emozione sola e netta: una massa centrale"};
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function rgba(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+const W=1000,H=1250,SC=2.4,cv=$("cv"),ctx=cv.getContext("2d");
+
+function paint(rd,seed){
+ ctx.setTransform(SC,0,0,SC,0,0);
+ /* GENOMA: parametri visivi ricavati dal seme (testo + n), indipendenti dal caso dei segni */
+ const R2=rng((seed^0x9e3779b9)>>>0),q=(a,b)=>a+(b-a)*R2(),qi=n=>Math.floor(R2()*n);
+ const GN={hue:q(-38,38),sat:q(.7,1.35),lum:q(-.1,.1),ground:qi(4),rot:[0,Math.PI/2,Math.PI,-Math.PI/2][qi(4)]+q(-.3,.3),mir:R2()<.5,zoom:q(.9,1.35),scale:q(.55,1.8),dens:q(.6,1.7),brush:qi(7),tex:qi(4),v:{}};
+ for(const id in G)GN.v[id]=qi(3);
+ const col=h=>{const n=parseInt(h.slice(1),16);let r1=(n>>16&255)/255,g1=(n>>8&255)/255,b1=(n&255)/255;const mx=Math.max(r1,g1,b1),mn=Math.min(r1,g1,b1);let hh=0,ss=0,ll=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;ss=ll>.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r1?(g1-b1)/d+(g1<b1?6:0):mx===g1?(b1-r1)/d+2:(r1-g1)/d+4;hh/=6;}
+  hh=((hh*360+GN.hue)%360+360)%360/360;ss=Math.min(1,ss*GN.sat);ll=Math.max(.04,Math.min(.97,ll+GN.lum));
+  const f=(p2,q2,t)=>{t=(t+1)%1;return t<1/6?p2+(q2-p2)*6*t:t<.5?q2:t<2/3?p2+(q2-p2)*(2/3-t)*6:p2;};
+  const q2=ll<.5?ll*(1+ss):ll+ss-ll*ss,p2=2*ll-q2,to=x=>Math.round(x*255).toString(16).padStart(2,"0");
+  return"#"+to(f(p2,q2,hh+1/3))+to(f(p2,q2,hh))+to(f(p2,q2,hh-1/3));};
+ const cr=(h,a)=>rgba(col(h),a);
+ const R=rng(seed),r=(a,b)=>a+(b-a)*R(),pick=a=>a[Math.floor(R()*a.length)],I=rd.intensita;
+ const gauss=()=>{let u=0;while(!u)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*R());};
+ const order=Object.entries(rd.gruppi).sort((a,b)=>b[1]-a[1]),domId=order[0][0],dom=G[domId];
+ const M=rd.momenti,C=rd.comp,flip=R()<.5,fx=x=>flip?W-x:x;
+ let A=[],focus=null,line=null;
+ if(C.id==="percorso"){const x0=r(.1,.25)*W,y0=r(.1,.25)*H,x1=r(.75,.9)*W,y1=r(.75,.9)*H,cx=r(.15,.85)*W,cy=r(.15,.85)*H,n=M.length;
+  M.forEach((m,i)=>{const t=n===1?.5:i/(n-1),u=1-t;A.push({x:fx(u*u*x0+2*u*t*cx+t*t*x1),y:u*u*y0+2*u*t*cy+t*t*y1,sx:W*.12,sy:W*.12});});}
+ else if(C.id==="centro"){const cx=fx(pick([.42,.5,.58])*W),cy=pick([.4,.5])*H;M.forEach((m,i)=>A.push({x:cx,y:cy,ring:i?W*(.14+.11*i):0,sx:W*(i?.05:.11),sy:W*(i?.05:.11)}));}
+ else if(C.id==="orizzonte"){const hy=pick([1/3,2/3])*H;M.forEach((m,i)=>A.push({x:W/2+r(-80,80),y:hy+(i-(M.length-1)/2)*H*.1,sx:W*.42,sy:H*.035}));}
+ else if(C.id==="esplosione"){focus=[fx(pick([1/3,2/3])*W),pick([1/3,1/2,2/3])*H];M.forEach((m,i)=>A.push({x:focus[0],y:focus[1],ring:W*(.05+.15*i),sx:W*.05,sy:W*.05}));}
+ else if(C.id==="frattura"){const a=r(.3,.7)*W,b=r(.3,.7)*W;line=[a,b];M.forEach(m=>{const y=r(.15,.85)*H,xl=a+(b-a)*y/H,side=m.gruppo==="disagio"?1:-1;A.push({x:xl+side*r(.1,.28)*W,y,sx:W*.1,sy:W*.1});});}
+ else{const px=fx(pick([1/3,2/3])*W),py=pick([1/3,2/3])*H;M.forEach(()=>A.push({x:px+r(-40,40),y:py+r(-40,40),sx:W*.06,sy:W*.06}));}
+ const reg=a=>()=>{if(a.ring!=null&&a.ring>0){const an=R()*6.2832,rr=a.ring+gauss()*a.sx;return[a.x+Math.cos(an)*rr,a.y+Math.sin(an)*rr];}return[a.x+gauss()*a.sx,a.y+gauss()*a.sy];};
+ const wide={x:W/2,y:H/2,sx:W*.45,sy:H*.45};
+ const dir=(x,y)=>focus?Math.atan2(y-focus[1],x-focus[0])+r(-.15,.15):(flip?-2.5:-.6)+r(-.4,.4);
+ ctx.globalAlpha=1;const sec=G[(order[1]&&order[1][1]>0?order[1]:order[0])[0]];
+ const gk=domId==="disagio"&&GN.ground!==2?1:GN.ground;
+ if(gk===0){ctx.fillStyle=col(dom.pal[3]);ctx.fillRect(0,0,W,H);}
+ else if(gk===1){ctx.fillStyle=col("#1b1822");ctx.fillRect(0,0,W,H);}
+ else if(gk===2){const an=q(0,6.28),gx=Math.cos(an)*W*.6,gy=Math.sin(an)*H*.6,lg=ctx.createLinearGradient(W/2-gx,H/2-gy,W/2+gx,H/2+gy);lg.addColorStop(0,col(dom.pal[3]));lg.addColorStop(1,col(sec.pal[2]));ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);}
+ else{ctx.fillStyle=col(dom.pal[2]);ctx.fillRect(0,0,W,H);}
+ if(line){const neg=M.some(m=>m.gruppo==="disagio");ctx.fillStyle=neg?"#3A372E":"#2F2E27";ctx.beginPath();ctx.moveTo(line[0],0);ctx.lineTo(W,0);ctx.lineTo(W,H);ctx.lineTo(line[1],H);ctx.closePath();ctx.fill();
+  const pos=order.find(o=>o[0]!=="disagio");ctx.fillStyle=G[pos[0]].pal[3];ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(line[0],0);ctx.lineTo(line[1],H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();}
+ ctx.save();ctx.translate(W/2,H/2);ctx.rotate(GN.rot);ctx.scale(GN.mir?-GN.zoom:GN.zoom,GN.zoom);ctx.translate(-W/2,-H/2);
+ M.forEach((m,i)=>{const a=A[i],p=G[m.gruppo].pal,rad=(a.ring||0)+a.sx*3.2;const g=ctx.createRadialGradient(a.x,a.y,0,a.x,a.y,rad);g.addColorStop(0,cr(p[2],.35+.3*m.intensita));g.addColorStop(1,cr(p[2],0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);});
+ const GS={
+  benessere(p,n,pt,s){for(let i=0;i<n;i++){const[x,y]=pt(),rad=r(20,140)*s;const g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,cr(pick(p.slice(0,3)),r(.4,.8)));g.addColorStop(1,cr(p[0],0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();}},
+  calma(p,n,pt,s){for(let i=0;i<n;i++){const[x,y]=pt(),h=r(10,70)*s,w=r(200,900)*s;ctx.fillStyle=cr(pick(p.slice(0,3)),r(.15,.38));ctx.beginPath();ctx.ellipse(x,y,w/2,h/2,r(-.03,.03),0,7);ctx.fill();}},
+  energia(p,n,pt,s){ctx.lineCap="round";for(let i=0;i<n;i++){const[x,y]=pt(),a=dir(x,y),l=r(60,320)*s;ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.55,.95));ctx.lineWidth=r(3,18)*s*(0.6+I*0.6);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);ctx.stroke();if(R()<.35)for(let j=0;j<7;j++){ctx.fillStyle=cr(pick(p.slice(0,3)),.8);ctx.beginPath();ctx.arc(x+r(-50,50),y+r(-50,50),r(1.5,5),0,7);ctx.fill();}}},
+  sensualita(p,n,pt,s){ctx.lineCap="round";for(let i=0;i<n;i++){const[x,y]=pt(),d=r(150,500)*s,a=r(0,6.28),c=Math.cos(a),si=Math.sin(a);ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.2,.55));ctx.lineWidth=r(8,46)*s;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+c*d*.3-si*d*.4,y+si*d*.3+c*d*.4,x+c*d*.6+si*d*.4,y+si*d*.6-c*d*.4,x+c*d,y+si*d);ctx.stroke();}},
+  nostalgia(p,n,pt,s){for(let i=0;i<n;i++){const[x,y]=pt(),w=r(80,360)*s,h=r(60,260)*s;ctx.save();ctx.translate(x,y);ctx.rotate(r(-.09,.09));ctx.fillStyle=cr(pick(p),r(.1,.32));ctx.fillRect(-w/2,-h/2,w,h);ctx.restore();}},
+  disagio(p,n,pt,s){for(let i=0;i<n;i++){let[x,y]=pt();ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.5,.9));ctx.lineWidth=r(1,5)*s;ctx.beginPath();ctx.moveTo(x,y);const k=4+Math.floor(r(0,7));for(let j=0;j<k;j++){x+=r(-60,60)*s;y+=r(-60,60)*s;ctx.lineTo(x,y);}ctx.stroke();}}
+ };
+ const GA={
+  benessere:[(p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),rx=r(10,60)*s;ctx.save();ctx.translate(x,y);ctx.rotate(r(0,6.28));ctx.fillStyle=cr(pick(p.slice(0,3)),r(.35,.7));ctx.beginPath();ctx.ellipse(0,0,rx,rx*r(.25,.55),0,0,7);ctx.fill();ctx.restore();}},
+   (p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt();ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.4,.85));ctx.lineWidth=r(2,10)*s;ctx.beginPath();ctx.arc(x,y,r(15,120)*s,0,7);ctx.stroke();}}],
+  calma:[(p,n,pt,s)=>{ctx.lineCap="round";for(let i=0;i<n;i++){const[x,y]=pt(),l=r(200,700)*s,c=pick(p.slice(0,3)),al=r(.15,.35);for(let k=0;k<6;k++){ctx.strokeStyle=cr(c,al);ctx.lineWidth=r(1,4)*s;ctx.beginPath();ctx.moveTo(x-l/2,y+k*4*s);ctx.lineTo(x+l/2,y+k*4*s+r(-6,6));ctx.stroke();}}},
+   (p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),w=r(150,500)*s,h=r(30,120)*s;ctx.fillStyle=cr(pick(p.slice(0,3)),r(.12,.3));ctx.fillRect(x-w/2,y-h/2,w,h);}}],
+  energia:[(p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),c=pick(p.slice(0,3));for(let j=0;j<12;j++){const a=r(0,6.28),d=r(0,90)*s;ctx.fillStyle=cr(c,r(.5,.9));ctx.beginPath();ctx.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,r(1.5,9)*s,0,7);ctx.fill();}}},
+   (p,n,pt,s)=>{ctx.lineJoin="miter";for(let i=0;i<n;i++){let[x,y]=pt();const a=dir(x,y);ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.6,.95));ctx.lineWidth=r(3,10)*s;ctx.beginPath();ctx.moveTo(x,y);for(let j=0;j<6;j++){const sg=j%2?1:-1;x+=Math.cos(a+sg*.9)*r(20,60)*s;y+=Math.sin(a+sg*.9)*r(20,60)*s;ctx.lineTo(x,y);}ctx.stroke();}}],
+  sensualita:[(p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),c=pick(p.slice(0,3)),rot=r(0,3.14),k=3+Math.floor(r(0,4));ctx.strokeStyle=cr(c,r(.2,.5));ctx.lineWidth=r(4,18)*s;for(let j=1;j<=k;j++){ctx.beginPath();ctx.ellipse(x,y,j*18*s,j*11*s,rot,0,7);ctx.stroke();}}},
+   (p,n,pt,s)=>{ctx.lineCap="round";for(let i=0;i<n;i++){const[x,y]=pt(),d=r(200,600)*s;ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.12,.3));ctx.lineWidth=r(30,90)*s;ctx.beginPath();ctx.moveTo(x-d/2,y);ctx.quadraticCurveTo(x,y+r(-300,300)*s,x+d/2,y+r(-100,100));ctx.stroke();}}],
+  nostalgia:[(p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),rd2=r(40,200)*s;ctx.fillStyle=cr(pick(p),r(.08,.25));ctx.beginPath();ctx.arc(x,y,rd2,0,7);ctx.fill();ctx.strokeStyle=cr(p[2],.25);ctx.lineWidth=1.5;ctx.stroke();}},
+   (p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),w=r(20,90)*s,h=r(200,900)*s;ctx.fillStyle=cr(pick(p),r(.08,.25));ctx.fillRect(x-w/2,y-h/2,w,h);}}],
+  disagio:[(p,n,pt,s)=>{for(let i=0;i<n*3;i++){const[x,y]=pt(),a=r(0,6.28),l=r(10,70)*s;ctx.strokeStyle=cr(pick(p.slice(0,3)),r(.5,.9));ctx.lineWidth=r(1,3);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);ctx.stroke();}},
+   (p,n,pt,s)=>{for(let i=0;i<n;i++){const[x,y]=pt(),a=r(0,3.14),c=pick(p.slice(0,3)),z=r(30,90)*s;ctx.strokeStyle=cr(c,r(.45,.85));ctx.lineWidth=r(1,2.5);for(const b2 of[a,a+1.57])for(let k=-5;k<=5;k++){const ox=Math.cos(b2+1.57)*k*6,oy=Math.sin(b2+1.57)*k*6;ctx.beginPath();ctx.moveTo(x+ox-Math.cos(b2)*z,y+oy-Math.sin(b2)*z);ctx.lineTo(x+ox+Math.cos(b2)*z,y+oy+Math.sin(b2)*z);ctx.stroke();}}}]
+ };
+ const GX=(id,pal,n,pt,s)=>{const v=GN.v[id];n=Math.max(1,Math.round(n*GN.dens));s*=GN.scale;(v?GA[id][v-1]:GS[id])(pal,n,pt,s);};
+ for(const[id,w]of order){if(w>=15&&!M.some(m=>m.gruppo===id))GX(id,G[id].pal,Math.round(w/100*14),reg(wide),.8);}
+ const k=C.id==="vuoto"?.55:1,per=Math.max(.6,Math.min(1.6,3/M.length));
+ M.forEach((m,i)=>GX(m.gruppo,G[m.gruppo].pal,Math.round((20+110*m.intensita)*k*per),reg(A[i]),1));
+ let fi=0;M.forEach((m,i)=>{if(m.intensita>M[fi].intensita)fi=i;});
+ const fa=A[fi],fm=M[fi];GX(fm.gruppo,G[fm.gruppo].pal,3,reg({x:fa.ring?fa.x+fa.ring:fa.x,y:fa.y,sx:20,sy:20}),2.6);
+ const poly=(x,y,s,kk,c,a)=>{ctx.fillStyle=cr(c,a);ctx.beginPath();for(let j=0;j<kk;j++){const an=R()*6.28;const px=x+Math.cos(an)*s*r(.4,1),py=y+Math.sin(an)*s*r(.4,1);j?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();};
+ const TS={
+  dolce(c,n,pt){for(let i=0;i<n;i++){const[x,y]=pt();ctx.fillStyle=cr(pick(c),r(.35,.75));ctx.beginPath();ctx.arc(x,y,r(8,60),0,7);ctx.fill();}},
+  salato(c,n,pt){for(let i=0;i<n*14;i++){const[x,y]=pt();ctx.fillStyle=cr(pick(c),r(.6,.95));ctx.fillRect(x,y,r(2,5),r(2,5));}},
+  acido(c,n,pt){for(let i=0;i<n;i++){const[x,y]=pt();poly(x,y,r(18,70),3,pick(c),r(.6,.92));}},
+  amaro(c,n,pt){for(let i=0;i<n;i++){const[x,y]=pt();poly(x,y,r(22,100),4+Math.floor(r(0,3)),pick(c),r(.5,.88));}},
+  umami(c,n,pt){for(let i=0;i<n;i++){const[x,y]=pt();for(let j=0;j<5;j++){ctx.fillStyle=cr(pick(c),r(.4,.75));ctx.beginPath();ctx.arc(x+r(-35,35),y+r(-35,35),r(16,46),0,7);ctx.fill();}}}
+ };
+ for(const id in T){const v=rd.gusti[id];if(v<=.1)continue;let idx=M.map((m,i)=>m.gusti[id]?i:-1).filter(i=>i>=0);if(!idx.length)idx=M.map((m,i)=>i);
+  const n=Math.max(2,Math.round(v*(10+34*I)/idx.length));idx.forEach(i=>TS[id](T[id].c,n,reg({...A[i],sx:A[i].sx*1.1,sy:Math.max(A[i].sy,W*.06)})));}
+ const co=rd.consistenza,anyA=()=>reg(pick(A))();
+ if(co.secco>.1){ctx.strokeStyle=cr(dom.pal[2],.55);ctx.lineWidth=1.2;for(let i=0;i<co.secco*420;i++){const[x,y]=anyA();ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r(10,36),y-r(10,36));ctx.stroke();}}
+ if(co.frizzante>.1){ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2;for(let i=0;i<co.frizzante*150;i++){const[x,y]=anyA();ctx.beginPath();ctx.arc(x,y-r(0,200),r(3,13),0,7);ctx.stroke();}}
+ if(co.morbido>.1){for(let i=0;i<co.morbido*6;i++){const[x,y]=anyA(),rad=r(180,420);const g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,"rgba(255,255,255,.2)");g.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}}
+ const pres=order.filter(o=>o[1]>0).map(o=>G[o[0]].pal);
+ for(let i=0;i<GN.brush;i++){const pal=pick(pres),c=pick(pal.slice(0,3)),x0=r(-100,W+100),y0=r(0,H),l=r(300,900),a=r(0,6.28),bend=r(-250,250),al=r(.25,.55),bw=r(1.2,3);
+  for(let k=0;k<10;k++){const o=(k-5)*bw*2.2,nx=-Math.sin(a)*o,ny=Math.cos(a)*o;ctx.strokeStyle=cr(c,al*r(.5,1));ctx.lineWidth=bw;ctx.beginPath();ctx.moveTo(x0+nx,y0+ny);
+   ctx.quadraticCurveTo(x0+Math.cos(a)*l/2-Math.sin(a)*bend+nx,y0+Math.sin(a)*l/2+Math.cos(a)*bend+ny,x0+Math.cos(a)*l*r(.85,1)+nx,y0+Math.sin(a)*l*r(.85,1)+ny);ctx.stroke();}}
+ ctx.restore();
+ if(GN.tex===1){ctx.strokeStyle="rgba(255,255,255,.05)";ctx.lineWidth=1;for(let x=0;x<W;x+=6){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}ctx.strokeStyle="rgba(0,0,0,.04)";for(let y=0;y<H;y+=6){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}}
+ else if(GN.tex===2){ctx.strokeStyle="rgba(30,20,15,.14)";ctx.lineWidth=.8;for(let i=0;i<140;i++){let x=r(0,W),y=r(0,H);ctx.beginPath();ctx.moveTo(x,y);for(let j=0;j<4;j++){x+=r(-40,40);y+=r(-40,40);ctx.lineTo(x,y);}ctx.stroke();}}
+ const nw=rd.gruppi.nostalgia/100;if(nw>.15){const g=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);g.addColorStop(0,"rgba(60,40,20,0)");g.addColorStop(1,`rgba(60,40,20,${.15+.45*nw})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+ if(GN.tex!==3)for(let i=0;i<9000;i++){ctx.fillStyle=R()<.5?"rgba(0,0,0,.05)":"rgba(255,255,255,.05)";ctx.fillRect(R()*W,R()*H,1.4,1.4);}
+}
+
+let last=null;
+function numero(text){const w=norm(text).match(/[a-z]+/g)||[];if(!w.length)return 0;const a=w.reduce((s,x)=>s+x.charCodeAt(0)-96,0),b=(norm(text).match(/[aeiou]/g)||[]).length,c=w.length;return(a*b)%(c+7)+c;}
+const seedOf=t=>hash(t)+numero(t)*7919;
+async function run(){
+ const text=$("txt").value.trim();if(!text){$("st").textContent="Scrivi prima qualcosa.";return;}
+ $("go").disabled=true;let rd;
+ rd=readLocal(text);$("st").textContent="";
+ last={text,rd};paint(rd,seedOf(text));logga("dipingi");
+ $("go").disabled=false;$("ok").disabled=false;$("cbox").hidden=true;
+ $("st").textContent="Se il quadro ti sembra rappresentare in maniera astratta le emozioni che hai descritto, premi «Questo è il mio quadro» e l'opera verrà scaricata sul tuo telefono. Altrimenti puoi correggere il testo e dipingere di nuovo.";
+}
+function blocca(){$("txt").readOnly=true;$("go").hidden=true;$("ok").hidden=true;$("cbox").hidden=true;$("dl").hidden=false;$("dl").disabled=false;
+ $("done").hidden=false;$("st").textContent="";}
+$("ok").addEventListener("click",()=>{if(!last)return;$("cbox").hidden=false;$("si").focus();});
+$("no").addEventListener("click",()=>{$("cbox").hidden=true;});
+$("si").addEventListener("click",()=>{if(!last||!EV)return;store.set("dsq:q:"+EV,JSON.stringify({testo:last.text,data:new Date().toISOString()}));logga("conferma");blocca();scarica();});
+$("txt").addEventListener("input",()=>{if(!$("txt").readOnly){$("ok").disabled=true;$("cbox").hidden=true;}});
+$("go").addEventListener("click",run);
+let downloads=null;
+function scarica(){if(!last)return;const name="dal-sapore-al-quadro-"+seedOf(last.text).toString(36)+".png";
+ if(!downloads){try{const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=name;document.body.appendChild(a);a.click();a.remove();logga("download");$("st").textContent="Il quadro è stato scaricato sul tuo telefono.";}catch(e){$("st").textContent="Download non riuscito: usa il pulsante «Scarica qui questo quadro».";}return;}
+ cv.toBlob(async b=>{if(!b){$("st").textContent="Immagine non disponibile.";return;}
+  try{await downloads.save({filename:name,data:b});$("st").textContent="Immagine salvata.";logga("download");}catch(e){$("st").textContent=e&&e.code==="declined"?"Download annullato.":"Download non riuscito in questa vista.";}
+ },"image/png");}
+$("dl").addEventListener("click",scarica);
+
+(async()=>{try{downloads=window.claude&&await window.claude.use("downloads");}catch(e){downloads=null;}})();
+
+ctx.setTransform(SC,0,0,SC,0,0);ctx.fillStyle="#efeae4";ctx.fillRect(0,0,W,H);
+(async()=>{let ok=null;try{const c=(new URLSearchParams(location.search).get("e")||"").trim().toLowerCase();
+ if(c&&window.crypto&&crypto.subtle){const hh=await sha(c);ok=ACCESSI.find(a=>a.h===hh&&(!a.scade||new Date()<=new Date(a.scade+"T23:59:59")));}}catch(e){}
+ if(ok){EV=ok.evento;document.body.classList.remove("locked");logga("apertura");
+  let q=null;try{q=JSON.parse(store.get("dsq:q:"+EV)||"null");}catch(e){}
+  if(q&&q.testo){$("txt").value=q.testo;const rd=readLocal(q.testo);last={text:q.testo,rd};paint(rd,seedOf(q.testo));blocca();}}else document.body.classList.add("denied");})();
+}
+</script>
+</body>
+</html>
