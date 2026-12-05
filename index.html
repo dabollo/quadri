@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2.11">
-<!-- Dal sapore al quadro, versione 2.11 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
+<meta name="version" content="2.12">
+<!-- Dal sapore al quadro, versione 2.12 per il web, motore con genoma visivo (grafica "Notte d'oro", ispirata al manifesto Emozioni d'Arte) (motore-di-copia), con accesso tramite codice evento e log anonimo -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dal sapore al quadro</title>
@@ -72,7 +72,9 @@ th,td{border-bottom:1px solid rgba(217,164,65,.2)}th{color:#e9c477}
 .foot{border-top:1px solid rgba(217,164,65,.25)}.foot .note{color:#a99f90}
 .stars{opacity:.9}.flA{right:-2%;top:-8%;width:min(520px,60vw)}
 @media(max-width:860px){.flA{right:-30%;top:-4%;width:85vw;opacity:.55}}
-.brand{display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;margin:0 0 clamp(96px,10vw,120px) 0}
+.brands{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 24px;flex-wrap:wrap;margin:0 0 clamp(96px,10vw,120px) 0}
+.brand{display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content}
+.powered{margin-left:auto}.powered img{width:clamp(170px,18vw,240px);height:auto;display:block}
 .brand .idea{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:21px;color:#d8cdbb}
 .brand img{height:clamp(124px,13vw,160px);width:auto;display:block;opacity:.92}
 .brand .mail{color:#e9c477;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(217,164,65,.45);padding-bottom:1px;white-space:nowrap}
@@ -108,7 +110,7 @@ th,td{border-bottom:1px solid rgba(217,164,65,.2)}th{color:#e9c477}
 </div></section>
 
 <section class="band back"><div class="wrap tables">
-  <div class="brand"><span class="idea">Da un'idea di</span><img src="confepi.png" alt="CONF.E.P.I. Confederazione Europea Professionisti e Imprese" width="314" height="420"><a class="mail" href="mailto:s.gatto@confepi.it">s.gatto@confepi.it</a></div>
+  <div class="brands"><div class="brand"><span class="idea">Da un'idea di</span><img src="confepi.png" alt="CONF.E.P.I. Confederazione Europea Professionisti e Imprese" width="314" height="420"><a class="mail" href="mailto:s.gatto@confepi.it">s.gatto@confepi.it</a></div><div class="powered"><img src="synergix-powered.svg" alt="powered by Synergix Studios" width="4285" height="1361"></div></div>
   <p class="intro">Ecco come le tue parole diventano colore e forma.</p>
   <div>
     <h2>Codice di lettura e resa dei gruppi</h2>
